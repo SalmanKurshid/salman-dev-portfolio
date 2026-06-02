@@ -1,27 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://salman-dev-portfolio.vercel.app/</loc>
+    <loc>https://salman-barbhuiya-portfolio.vercel.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://salman-dev-portfolio.vercel.app/projects/campaign-management-system</loc>
+    <loc>https://salman-barbhuiya-portfolio.vercel.app/projects/campaign-management-dashboard</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://salman-dev-portfolio.vercel.app/projects/realtime-chat-application</loc>
+    <loc>https://salman-barbhuiya-portfolio.vercel.app/projects/cosmic-fb-taboola-manager</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://salman-dev-portfolio.vercel.app/projects/weather-dashboard</loc>
+    <loc>https://salman-barbhuiya-portfolio.vercel.app/projects/crafters-interactive-ads</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://salman-dev-portfolio.vercel.app/projects/user-management-api</loc>
+    <loc>https://salman-barbhuiya-portfolio.vercel.app/projects/chocolate-video-ads-dashboard</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://salman-barbhuiya-portfolio.vercel.app/projects/crafters-mirrors-reporting</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

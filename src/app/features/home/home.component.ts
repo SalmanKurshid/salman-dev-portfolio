@@ -46,7 +46,7 @@ export class HomeComponent implements OnInit {
       title: 'Salman Barbhuiya — MEAN Stack Developer',
       description:
         'MEAN Stack Developer with 4+ years building scalable web applications using Angular, Node.js, Express, and MongoDB.',
-      url: 'https://salman-dev-portfolio.vercel.app/',
+      url: 'https://salman-barbhuiya-portfolio.vercel.app/',
     });
   }
 }

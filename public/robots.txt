@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://salman-dev-portfolio.vercel.app/sitemap.xml
+Sitemap: https://salman-barbhuiya-portfolio.vercel.app/sitemap.xml
