@@ -1,0 +1,69 @@
+<section id="resume" class="section resume">
+  <div class="container">
+    <app-section-heading
+      index="06"
+      eyebrow="Résumé"
+      title="My résumé at a glance"
+      subtitle="A quick summary of where I am — download the full PDF for the complete picture."
+    />
+
+    <div class="resume__grid">
+      <div class="resume__preview card" appReveal>
+        <div class="resume__doc">
+          <div class="resume__doc-head">
+            <h3>{{ profile().name }}</h3>
+            <p>{{ profile().title }}</p>
+            <span>{{ profile().email }} · {{ profile().location }}</span>
+          </div>
+          <div class="resume__doc-line"></div>
+          <div class="resume__doc-block">
+            <h4>Summary</h4>
+            <p>{{ profile().summary }}</p>
+          </div>
+          <div class="resume__doc-block">
+            <h4>Core skills</h4>
+            <div class="resume__doc-skills">
+              @for (cat of categories(); track cat.key) {
+                @for (skill of cat.skills.slice(0, 3); track skill.name) {
+                  <span>{{ skill.name }}</span>
+                }
+              }
+            </div>
+          </div>
+          <div class="resume__doc-fade"></div>
+        </div>
+        <div class="resume__preview-overlay">
+          <a class="btn btn--primary" [href]="profile().resumeUrl" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3 1.4 1.42L12 17.4l-4.7-4.7 1.4-1.41 2.3 2.3V4a1 1 0 0 1 1-1ZM5 19h14v2H5z"
+              />
+            </svg>
+            Download PDF
+          </a>
+          <a class="btn btn--outline" [href]="profile().resumeUrl" target="_blank" rel="noopener">
+            Open in new tab
+          </a>
+        </div>
+      </div>
+
+      <div class="resume__summary" appReveal [revealDelay]="80">
+        <h3 class="resume__summary-title">Quick facts</h3>
+        <ul class="resume__facts">
+          @for (item of summary; track item.label) {
+            <li class="card">
+              <span class="resume__fact-label">{{ item.label }}</span>
+              <span class="resume__fact-value">{{ item.value }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="resume__cta card">
+          <p>Want the full breakdown of my experience and projects?</p>
+          <a class="btn btn--primary" [href]="profile().resumeUrl" download>Download résumé</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

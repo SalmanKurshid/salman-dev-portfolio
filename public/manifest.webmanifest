@@ -1,0 +1,24 @@
+{
+  "name": "Salman Barbhuiya — MEAN Stack Developer",
+  "short_name": "Salman.dev",
+  "description": "Portfolio of Salman Barbhuiya, a MEAN Stack Developer.",
+  "theme_color": "#07070c",
+  "background_color": "#07070c",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

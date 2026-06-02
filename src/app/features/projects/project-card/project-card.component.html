@@ -1,0 +1,70 @@
+<article
+  class="project-card card"
+  appReveal
+  [revealDelay]="index * 70"
+  [style.--accent]="project.accent"
+>
+  <a class="project-card__media" [routerLink]="['/projects', project.slug]" [attr.aria-label]="'View ' + project.title">
+    <img
+      [src]="project.image"
+      [alt]="project.title + ' preview'"
+      loading="lazy"
+      width="600"
+      height="340"
+    />
+    @if (project.featured) {
+      <span class="project-card__featured">★ Featured</span>
+    }
+    <span class="project-card__year">{{ project.year }}</span>
+  </a>
+
+  <div class="project-card__body">
+    <h3 class="project-card__title">
+      <a [routerLink]="['/projects', project.slug]">{{ project.title }}</a>
+    </h3>
+    <p class="project-card__tagline">{{ project.tagline }}</p>
+    <p class="project-card__desc">{{ project.description }}</p>
+
+    <ul class="project-card__tech">
+      @for (t of project.tech; track t) {
+        <li class="tag">{{ t }}</li>
+      }
+    </ul>
+
+    <div class="project-card__actions">
+      <a class="project-card__link" [routerLink]="['/projects', project.slug]">
+        Case study
+        <app-icon name="arrow" [size]="16" />
+      </a>
+
+      @if (project.githubUrl || project.demoUrl) {
+        <div class="project-card__externals">
+          @if (project.githubUrl) {
+            <a
+              [href]="project.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub repository"
+            >
+              <app-icon name="github" [size]="18" />
+            </a>
+          }
+          @if (project.demoUrl) {
+            <a
+              [href]="project.demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Live demo"
+            >
+              <app-icon name="external" [size]="18" />
+            </a>
+          }
+        </div>
+      } @else if (project.proprietary) {
+        <span class="project-card__private" [title]="(project.company || 'Proprietary') + ' — private project'">
+          🔒 {{ project.company || 'Proprietary' }}
+        </span>
+      }
+    </div>
+  </div>
+</article>

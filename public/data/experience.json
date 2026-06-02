@@ -1,0 +1,48 @@
+[
+  {
+    "id": "exp-silverpush",
+    "role": "Software Engineer",
+    "company": "Silverpush",
+    "location": "Gurugram, India",
+    "start": "Mar 2022",
+    "end": "Present",
+    "current": true,
+    "summary": "Lead MEAN-stack development on AI-powered contextual video advertising platforms that serve thousands of daily active users, owning reusable Angular architecture and Node.js services.",
+    "responsibilities": [
+      "Architected and delivered 15+ production projects — ACM (Campaign Management), Reporting Dashboard, Crafters, Cosmic, and Chocolate — with modular, scalable codebases and on-time releases.",
+      "Led MEAN-stack development (Angular, React, Node.js, Express, MongoDB, PostgreSQL, MySQL) for robust advertising-tech platforms.",
+      "Designed RESTful APIs and integrated third-party advertising platforms (Facebook Ads, Taboola).",
+      "Mentored junior developers on Angular best practices, RxJS patterns, and API integration; ran systematic code reviews.",
+      "Managed server configuration, performance monitoring, and incident troubleshooting."
+    ],
+    "achievements": [
+      "Reduced manual campaign setup time by ~40% through third-party ad-platform integrations.",
+      "Cut UI development effort ~30% across teams with reusable Angular component libraries and shared services.",
+      "Maintained 99%+ application uptime across production platforms.",
+      "Adopted AI-assisted workflows (Copilot/Codex, Claude, ChatGPT), accelerating feature delivery and code quality.",
+      "Recognized as Employee of the Quarter for project success and cross-team collaboration."
+    ],
+    "tech": ["Angular", "React", "Node.js", "Express", "MongoDB", "PostgreSQL", "MySQL", "Redis", "RxJS"]
+  },
+  {
+    "id": "exp-vdopia",
+    "role": "Associate Software Engineer",
+    "company": "Vdopia",
+    "location": "Gurugram, India",
+    "start": "Sep 2021",
+    "end": "Mar 2022",
+    "current": false,
+    "summary": "Built scalable back-end services and internal tools for a video advertising platform delivering across mobile, desktop, and CTV.",
+    "responsibilities": [
+      "Developed scalable back-end services and internal tools using Golang, PHP, and Bootstrap.",
+      "Applied performance optimization — code refactoring, caching strategies, and query tuning.",
+      "Maintained clean, well-documented code following industry best practices.",
+      "Supported deployment and post-release maintenance of production systems."
+    ],
+    "achievements": [
+      "Delivered measurable latency reductions through targeted performance optimization.",
+      "Reduced technical debt across legacy modules with refactoring and documentation."
+    ],
+    "tech": ["Golang", "PHP", "Bootstrap", "JavaScript", "MySQL"]
+  }
+]

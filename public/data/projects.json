@@ -1,0 +1,160 @@
+[
+  {
+    "slug": "campaign-management-dashboard",
+    "title": "Campaign Management (ACM) Dashboard",
+    "tagline": "Real-time campaign lifecycle management for advertisers.",
+    "description": "A modular, scalable Angular frontend for a campaign lifecycle management platform at Silverpush, letting advertisers create, update, and monitor campaigns in real time, with stakeholder-ready KPI dashboards.",
+    "category": "fullstack",
+    "featured": true,
+    "year": "2024",
+    "company": "Silverpush",
+    "proprietary": true,
+    "image": "assets/projects/acm.jpg",
+    "accent": "#10b981",
+    "demoUrl": "https://acm.silverpush.co/",
+    "features": [
+      "Real-time campaign create / update / monitor",
+      "Reusable Angular component library (directives, services, pipes)",
+      "RxJS observables + lazy-loaded modules for large datasets",
+      "Responsive KPI & performance dashboards",
+      "Tight integration with backend REST APIs"
+    ],
+    "challenges": [
+      "Duplicate UI code slowed delivery and onboarding across teams.",
+      "Large datasets and complex state hurt dashboard performance.",
+      "Stakeholders needed live, readable campaign KPIs."
+    ],
+    "solutions": [
+      "Built a reusable component library that cut duplicate UI code ~35%.",
+      "Used RxJS + lazy-loaded feature modules to keep large views responsive.",
+      "Surfaced KPIs through clean, responsive, stakeholder-ready dashboards."
+    ],
+    "architecture": "Angular SPA with lazy-loaded feature modules and an RxJS-driven state layer talks to Node.js REST APIs. Campaign data and KPIs are aggregated server-side and rendered in responsive dashboards.",
+    "architectureDiagram": ["Angular SPA (lazy modules + RxJS)", "Node.js REST APIs", "Campaign data store"],
+    "tech": ["Angular", "TypeScript", "RxJS", "Node.js", "REST APIs"]
+  },
+  {
+    "slug": "cosmic-fb-taboola-manager",
+    "title": "Cosmic — Facebook & Taboola Campaign Manager",
+    "tagline": "Automated cross-platform campaign operations.",
+    "description": "An integrated campaign management platform that automates Facebook and Taboola campaign operations through direct API integration, with Redis-cached analytics for a responsive dashboard.",
+    "category": "realtime",
+    "featured": true,
+    "year": "2023",
+    "company": "Silverpush",
+    "proprietary": true,
+    "image": "assets/projects/cosmic.svg",
+    "accent": "#2dd4bf",
+    "features": [
+      "Direct Facebook Ads & Taboola API integration",
+      "Automated campaign operations",
+      "Redis caching for frequently accessed analytics",
+      "End-to-end testing & security reviews"
+    ],
+    "challenges": [
+      "Manual cross-platform campaign ops were slow and error-prone.",
+      "Analytics queries were latency-heavy and hurt responsiveness.",
+      "Integrations had to stay compliant with ad-platform standards."
+    ],
+    "solutions": [
+      "Automated operations via direct platform API integration.",
+      "Added Redis caching to cut average query latency.",
+      "Ran rigorous E2E testing and security reviews for stability and compliance."
+    ],
+    "architecture": "Angular dashboard talks to a Node.js/Express service that brokers Facebook & Taboola APIs. MongoDB stores campaign data; Redis caches hot analytics to keep the UI snappy.",
+    "architectureDiagram": ["Angular dashboard", "Node.js/Express + Redis cache", "MongoDB + Facebook/Taboola APIs"],
+    "tech": ["Angular", "Node.js", "Express", "MongoDB", "Redis"]
+  },
+  {
+    "slug": "crafters-interactive-ads",
+    "title": "Crafters — Interactive Ads Dashboard",
+    "tagline": "Create, monitor, and optimise interactive ad campaigns.",
+    "description": "A full-stack dashboard enabling advertisers to build, monitor, and optimise interactive ad campaigns end-to-end, backed by Node.js APIs, MongoDB, and Amazon S3 for creative assets.",
+    "category": "fullstack",
+    "featured": true,
+    "year": "2023",
+    "company": "Silverpush",
+    "proprietary": true,
+    "image": "assets/projects/crafters.jpg",
+    "accent": "#34d399",
+    "demoUrl": "https://crafters.silverpush.co/",
+    "features": [
+      "End-to-end interactive ad campaign management",
+      "RESTful APIs with Node.js/Express",
+      "High-volume campaign data in MongoDB",
+      "Secure creative-asset storage on Amazon S3"
+    ],
+    "challenges": [
+      "Advertisers needed one place to build and optimise rich ad creatives.",
+      "Creative assets and campaign data had to be stored securely at volume."
+    ],
+    "solutions": [
+      "Engineered a full-stack dashboard with efficient frontend–backend data exchange.",
+      "Used MongoDB for high-volume data and Amazon S3 for secure asset management."
+    ],
+    "architecture": "Angular frontend communicates with Node.js/Express REST APIs. MongoDB holds campaign data; Amazon S3 stores creative assets securely and serves them to the dashboard.",
+    "architectureDiagram": ["Angular dashboard", "Node.js/Express REST APIs", "MongoDB + Amazon S3"],
+    "tech": ["Angular", "Node.js", "Express", "MongoDB", "Amazon S3"]
+  },
+  {
+    "slug": "chocolate-video-ads-dashboard",
+    "title": "Chocolate — Video Advertising Dashboard",
+    "tagline": "Centralised management of video ad inventory.",
+    "description": "Led full-stack development of the Chocolate Dashboard — a centralised interface for managing and optimising video advertising inventory, integrating multiple ad-network APIs for real-time management and automated bid adjustments.",
+    "category": "fullstack",
+    "featured": true,
+    "year": "2024",
+    "company": "Silverpush",
+    "proprietary": true,
+    "image": "assets/projects/chocolate.svg",
+    "accent": "#059669",
+    "features": [
+      "Centralised video ad inventory management",
+      "Multiple ad-network API integrations",
+      "Automated bid adjustments & performance tracking",
+      "Hardened for high-traffic reliability"
+    ],
+    "challenges": [
+      "Video inventory was managed across fragmented tools.",
+      "Bidding and performance tracking needed to react in real time and stay reliable under load."
+    ],
+    "solutions": [
+      "Built a single dashboard integrating multiple ad-network APIs.",
+      "Enabled automated bid adjustments and did performance testing/debugging for high-traffic reliability."
+    ],
+    "architecture": "Angular SPA over Node.js/Express services that integrate several ad-network APIs. MongoDB stores inventory and performance data; Amazon S3 holds assets.",
+    "architectureDiagram": ["Angular SPA", "Node.js/Express + ad-network APIs", "MongoDB + Amazon S3"],
+    "tech": ["Angular", "Node.js", "MongoDB", "Amazon S3"]
+  },
+  {
+    "slug": "crafters-mirrors-reporting",
+    "title": "Crafters / Mirrors — Reporting Dashboard",
+    "tagline": "Live reporting that replaced manual spreadsheets.",
+    "description": "A dynamic reporting dashboard tracking product data for two business lines (Crafters & Mirrors), integrating the Google Sheets API for real-time sync and automating data pipelines in Node.js.",
+    "category": "frontend",
+    "featured": false,
+    "year": "2022",
+    "company": "Silverpush",
+    "proprietary": true,
+    "image": "assets/projects/reporting.jpg",
+    "accent": "#22d3ee",
+    "demoUrl": "https://insights.silverpush.co/",
+    "features": [
+      "Dynamic reporting for two business lines",
+      "Google Sheets API real-time sync (fetch / update / report)",
+      "Automated Node.js data-processing pipelines",
+      "Eliminated manual spreadsheet work"
+    ],
+    "challenges": [
+      "Product managers spent hours each week on manual spreadsheet reporting.",
+      "Data had to stay synchronised and accurate in real time."
+    ],
+    "solutions": [
+      "Integrated the Google Spreadsheet API for live two-way sync inside the dashboard.",
+      "Automated data-processing pipelines in Node.js, improving accuracy and saving hours weekly."
+    ],
+    "architecture": "Angular dashboard backed by Node.js services that read/write the Google Sheets API and run automated data-processing pipelines, presenting live reports without leaving the app.",
+    "architectureDiagram": ["Angular dashboard", "Node.js pipelines", "Google Sheets API"],
+    "tech": ["Angular", "Node.js", "Google Sheets API"]
+  }
+]

@@ -1,0 +1,32 @@
+<section id="testimonials" class="section testimonials">
+  <div class="container">
+    <app-section-heading
+      index="07"
+      eyebrow="Recommendations"
+      title="What people say"
+      subtitle="Placeholder recommendations — ready to be replaced with real endorsements from managers, teammates, and clients."
+    />
+
+    <div class="testimonials__grid">
+      @for (t of testimonials(); track t.id; let i = $index) {
+        <figure class="testimonials__card card" appReveal [revealDelay]="i * 90">
+          <span class="testimonials__quote-mark" aria-hidden="true">"</span>
+          <span class="testimonials__rel">{{ relationshipLabel(t.relationship) }}</span>
+          <blockquote class="testimonials__quote">{{ t.quote }}</blockquote>
+          <figcaption class="testimonials__author">
+            <img [src]="t.avatar" [alt]="t.name" width="48" height="48" loading="lazy" />
+            <span>
+              <strong>{{ t.name }}</strong>
+              <small>{{ t.role }} · {{ t.company }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+
+    <p class="testimonials__note">
+      Worked with me?
+      <a href="#contact">I'd love a recommendation →</a>
+    </p>
+  </div>
+</section>

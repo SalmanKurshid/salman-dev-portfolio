@@ -1,0 +1,107 @@
+<section id="github" class="section github">
+  <div class="container">
+    <app-section-heading
+      index="05"
+      eyebrow="Open source"
+      title="GitHub activity"
+      subtitle="Live stats and featured repositories pulled from the GitHub API."
+    />
+
+    @if (stats(); as stats) {
+      <div class="github__layout">
+        <div class="github__col">
+          <div class="github__stats">
+            <div class="card github__stat" appReveal>
+              <span class="github__stat-value" [appCountUp]="stats.publicRepos">0</span>
+              <span class="github__stat-label">Repositories</span>
+            </div>
+            <div class="card github__stat" appReveal [revealDelay]="60">
+              <span class="github__stat-value" [appCountUp]="stats.totalStars">0</span>
+              <span class="github__stat-label">Total Stars</span>
+            </div>
+            <div class="card github__stat" appReveal [revealDelay]="120">
+              <span class="github__stat-value" [appCountUp]="stats.followers">0</span>
+              <span class="github__stat-label">Followers</span>
+            </div>
+            <div class="card github__stat" appReveal [revealDelay]="180">
+              <span
+                class="github__stat-value"
+                [appCountUp]="stats.contributionsThisYear"
+                >0</span
+              >
+              <span class="github__stat-label">Contributions</span>
+            </div>
+          </div>
+
+          <div class="card github__langs" appReveal>
+            <h3>Language distribution</h3>
+            <div class="github__lang-bar" aria-hidden="true">
+              @for (lang of stats.languageDistribution; track lang.name) {
+                <span
+                  class="github__lang-seg"
+                  [style.width.%]="lang.percent"
+                  [style.background]="lang.color"
+                  [attr.title]="lang.name + ' ' + lang.percent + '%'"
+                ></span>
+              }
+            </div>
+            <ul class="github__lang-legend">
+              @for (lang of stats.languageDistribution; track lang.name) {
+                <li>
+                  <span class="github__lang-dot" [style.background]="lang.color"></span>
+                  {{ lang.name }} <strong>{{ lang.percent }}%</strong>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="github__repos">
+          <div class="github__repos-head">
+            <h3>Featured repositories</h3>
+            <a
+              class="btn btn--ghost btn--sm"
+              [href]="stats.profileUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon name="github" [size]="16" /> View profile
+            </a>
+          </div>
+
+          <div class="github__repo-grid">
+            @for (repo of stats.featuredRepos; track repo.name; let i = $index) {
+              <a
+                class="card github__repo"
+                [href]="repo.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                appReveal
+                [revealDelay]="i * 60"
+              >
+                <div class="github__repo-top">
+                  <app-icon name="github" [size]="18" />
+                  <span class="github__repo-name">{{ repo.name }}</span>
+                </div>
+                <p class="github__repo-desc">{{ repo.description }}</p>
+                <div class="github__repo-meta">
+                  <span class="github__repo-lang">
+                    <span class="github__repo-lang-dot"></span>{{ repo.language }}
+                  </span>
+                  <span><app-icon name="star" [size]="15" /> {{ repo.stars }}</span>
+                  <span><app-icon name="fork" [size]="15" /> {{ repo.forks }}</span>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="github__stats">
+        @for (s of [0, 1, 2, 3]; track s) {
+          <div class="card github__stat"><app-skeleton width="60%" height="2rem" /></div>
+        }
+      </div>
+    }
+  </div>
+</section>

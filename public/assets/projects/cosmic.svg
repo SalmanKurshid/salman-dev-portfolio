@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" width="600" height="338" role="img" aria-label="Cosmic campaign manager dashboard mockup">
+  <defs>
+    <linearGradient id="cArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="338" fill="#eef2f1"/>
+  <rect x="0" y="0" width="58" height="338" fill="#0f1a17"/>
+  <circle cx="29" cy="34" r="12" fill="#2dd4bf"/>
+  <g fill="#2b3a35">
+    <rect x="16" y="78" width="26" height="8" rx="4"/>
+    <rect x="16" y="104" width="26" height="8" rx="4" fill="#3f5650"/>
+    <rect x="16" y="130" width="26" height="8" rx="4"/>
+    <rect x="16" y="156" width="26" height="8" rx="4"/>
+  </g>
+  <text x="78" y="40" font-family="Sora, sans-serif" font-size="18" font-weight="700" fill="#16221e">Cosmic</text>
+  <rect x="150" y="27" width="78" height="20" rx="10" fill="#e7ecea"/>
+  <text x="162" y="41" font-family="Inter, sans-serif" font-size="11" fill="#3a4742">Facebook</text>
+  <rect x="236" y="27" width="70" height="20" rx="10" fill="#e7ecea"/>
+  <text x="247" y="41" font-family="Inter, sans-serif" font-size="11" fill="#3a4742">Taboola</text>
+  <circle cx="566" cy="36" r="13" fill="#10b981"/>
+  <rect x="78" y="64" width="150" height="64" rx="12" fill="#ffffff"/>
+  <text x="92" y="88" font-family="Inter, sans-serif" font-size="10" fill="#6a7570">Total Spend</text>
+  <text x="92" y="112" font-family="Sora, sans-serif" font-size="20" font-weight="700" fill="#16221e">$48.2k</text>
+  <rect x="240" y="64" width="150" height="64" rx="12" fill="#ffffff"/>
+  <text x="254" y="88" font-family="Inter, sans-serif" font-size="10" fill="#6a7570">CTR</text>
+  <text x="254" y="112" font-family="Sora, sans-serif" font-size="20" font-weight="700" fill="#16221e">3.7%</text>
+  <rect x="402" y="64" width="150" height="64" rx="12" fill="#ffffff"/>
+  <text x="416" y="88" font-family="Inter, sans-serif" font-size="10" fill="#6a7570">Conversions</text>
+  <text x="416" y="112" font-family="Sora, sans-serif" font-size="20" font-weight="700" fill="#10b981">12,940</text>
+  <rect x="78" y="142" width="312" height="170" rx="12" fill="#ffffff"/>
+  <text x="94" y="166" font-family="Inter, sans-serif" font-size="11" fill="#6a7570">Performance</text>
+  <polygon points="94,280 134,256 174,266 214,228 254,238 294,196 334,206 374,168 374,296 94,296" fill="url(#cArea)"/>
+  <polyline points="94,280 134,256 174,266 214,228 254,238 294,196 334,206 374,168"
+            fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="296" x2="374" y2="296" stroke="#eef2f1" stroke-width="1"/>
+  <rect x="402" y="142" width="150" height="170" rx="12" fill="#ffffff"/>
+  <text x="416" y="166" font-family="Inter, sans-serif" font-size="11" fill="#6a7570">Platform split</text>
+  <circle cx="477" cy="232" r="40" fill="none" stroke="#e7ecea" stroke-width="14"/>
+  <circle cx="477" cy="232" r="40" fill="none" stroke="#2dd4bf" stroke-width="14"
+          stroke-dasharray="160 251" transform="rotate(-90 477 232)"/>
+  <circle cx="477" cy="232" r="40" fill="none" stroke="#10b981" stroke-width="14"
+          stroke-dasharray="70 251" stroke-dashoffset="-160" transform="rotate(-90 477 232)"/>
+</svg>

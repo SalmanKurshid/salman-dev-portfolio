@@ -1,0 +1,55 @@
+<section id="about" class="section about">
+  <div class="container">
+    <app-section-heading
+      index="01"
+      eyebrow="About me"
+      title="Engineering reliable products, end to end"
+      subtitle="A MEAN-stack developer who cares as much about clean architecture and accessibility as about shipping features."
+    />
+
+    <div class="about__grid">
+      <div class="about__intro" appReveal>
+        <p class="about__lead">{{ profile().summary }}</p>
+        <p>
+          Over the past <strong>4+ years</strong> I've focused on building maintainable Angular
+          front-ends backed by robust Node.js services. I enjoy turning complex requirements into
+          intuitive interfaces, designing reusable components, and making sure the systems behind
+          them are secure, fast, and easy to extend.
+        </p>
+        <p>
+          Whether it's a real-time feature, a data-heavy dashboard, or a reusable API module, I aim
+          for code that the next developer — including future me — will thank me for.
+        </p>
+        <p class="about__creds">
+          🎓 <strong>B.Tech in Computer Science</strong>, Assam University (ranked 7th in batch). &nbsp;🏆
+          <strong>Employee of the Quarter</strong> at Silverpush for project delivery and cross-team
+          collaboration.
+        </p>
+
+        <div class="about__highlights">
+          @for (h of highlights; track h.title) {
+            <article class="about__highlight card" appReveal>
+              <span class="about__highlight-icon" aria-hidden="true">{{ h.icon }}</span>
+              <h3>{{ h.title }}</h3>
+              <p>{{ h.text }}</p>
+            </article>
+          }
+        </div>
+      </div>
+
+      <aside class="about__timeline" aria-label="Career timeline">
+        <h3 class="about__timeline-title">My journey</h3>
+        <ol class="timeline">
+          @for (item of timeline(); track item.year; let i = $index) {
+            <li class="timeline__item" appReveal [revealDelay]="i * 90">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="timeline__year">{{ item.year }}</span>
+              <h4 class="timeline__heading">{{ item.title }}</h4>
+              <p class="timeline__desc">{{ item.description }}</p>
+            </li>
+          }
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>

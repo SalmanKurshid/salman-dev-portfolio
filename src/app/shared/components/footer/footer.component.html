@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a routerLink="/" class="footer__logo">Salman<span>.dev</span></a>
+      <p>{{ profile().tagline }}</p>
+      <ul class="footer__socials">
+        @for (social of profile().socials; track social.label) {
+          <li>
+            <a
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.label"
+            >
+              <app-icon [name]="social.icon" [size]="18" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      <h3>Navigation</h3>
+      <ul>
+        @for (item of navItems(); track item.fragment) {
+          <li>
+            <a [href]="'#' + item.fragment" (click)="scrollTo($event, item.fragment)">{{
+              item.label
+            }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__contact">
+      <h3>Get in touch</h3>
+      <a class="footer__email" [href]="'mailto:' + profile().email">{{ profile().email }}</a>
+      <p class="footer__location">{{ profile().location }}</p>
+      <a class="btn btn--ghost btn--sm" [href]="profile().resumeUrl" download>Download Résumé</a>
+    </div>
+  </div>
+
+  <div class="footer__bar">
+    <p>© {{ year }} {{ profile().name }}. All rights reserved.</p>
+    <p class="footer__built">Built with Angular and Signals · Deployed on Vercel</p>
+  </div>
+</footer>

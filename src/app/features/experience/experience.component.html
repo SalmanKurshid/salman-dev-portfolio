@@ -1,0 +1,79 @@
+<section id="experience" class="section experience">
+  <div class="container">
+    <app-section-heading
+      index="03"
+      eyebrow="Career"
+      title="Professional experience"
+      subtitle="Roles where I've designed architecture, shipped features, and grown as an engineer."
+    />
+
+    @switch (state().status) {
+      @case ('loading') {
+        <div class="experience__list">
+          @for (s of skeletons; track s) {
+            <div class="experience__item card">
+              <app-skeleton width="40%" height="1.4rem" />
+              <app-skeleton width="60%" height="1rem" />
+              <app-skeleton width="100%" height="3rem" radius="12px" />
+            </div>
+          }
+        </div>
+      }
+      @case ('error') {
+        <p class="experience__error">Couldn't load experience right now. Please try again later.</p>
+      }
+      @default {
+        <ol class="experience__list">
+          @for (job of state().items; track job.id; let i = $index) {
+            <li class="experience__item card" appReveal [revealDelay]="i * 80">
+              <div class="experience__rail" aria-hidden="true">
+                <span class="experience__node" [class.is-current]="job.current"></span>
+              </div>
+
+              <div class="experience__body">
+                <div class="experience__head">
+                  <div>
+                    <h3 class="experience__role">{{ job.role }}</h3>
+                    <p class="experience__company">
+                      {{ job.company }} · <span>{{ job.location }}</span>
+                    </p>
+                  </div>
+                  <span class="experience__period" [class.is-current]="job.current">
+                    {{ job.start }} — {{ job.end }}
+                  </span>
+                </div>
+
+                <p class="experience__summary">{{ job.summary }}</p>
+
+                <div class="experience__columns">
+                  <div>
+                    <h4>Responsibilities</h4>
+                    <ul>
+                      @for (r of job.responsibilities; track r) {
+                        <li>{{ r }}</li>
+                      }
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Achievements</h4>
+                    <ul class="experience__wins">
+                      @for (a of job.achievements; track a) {
+                        <li>{{ a }}</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+
+                <ul class="experience__tech">
+                  @for (t of job.tech; track t) {
+                    <li class="tag">{{ t }}</li>
+                  }
+                </ul>
+              </div>
+            </li>
+          }
+        </ol>
+      }
+    }
+  </div>
+</section>

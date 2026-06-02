@@ -1,0 +1,107 @@
+@if (project(); as p) {
+  <article class="detail" [style.--accent]="p.accent">
+    <div class="container">
+      <a routerLink="/" fragment="projects" class="detail__back">
+        <app-icon name="arrow" [size]="16" /> Back to projects
+      </a>
+
+      <header class="detail__header">
+        <span class="badge">{{ p.category }} · {{ p.year }}</span>
+        <h1 class="detail__title">{{ p.title }}</h1>
+        <p class="detail__tagline">{{ p.tagline }}</p>
+
+        <div class="detail__actions">
+          @if (p.demoUrl) {
+            <a class="btn btn--primary" [href]="p.demoUrl" target="_blank" rel="noopener noreferrer">
+              <app-icon name="external" [size]="18" /> Live demo
+            </a>
+          }
+          @if (p.githubUrl) {
+            <a class="btn btn--outline" [href]="p.githubUrl" target="_blank" rel="noopener noreferrer">
+              <app-icon name="github" [size]="18" /> View code
+            </a>
+          }
+          @if (!p.demoUrl && !p.githubUrl && p.proprietary) {
+            <span class="detail__private">
+              🔒 Proprietary {{ p.company ? '· ' + p.company : '' }} — built at work, no public repo
+            </span>
+          }
+        </div>
+      </header>
+
+      <div class="detail__hero">
+        <img [src]="p.image" [alt]="p.title + ' screenshot'" width="1200" height="675" />
+      </div>
+
+      <div class="detail__grid">
+        <div class="detail__main">
+          <section>
+            <h2>Overview</h2>
+            <p>{{ p.description }}</p>
+          </section>
+
+          <section>
+            <h2>Key challenges</h2>
+            <ul class="detail__list detail__list--challenge">
+              @for (c of p.challenges; track c) {
+                <li>{{ c }}</li>
+              }
+            </ul>
+          </section>
+
+          <section>
+            <h2>Solutions implemented</h2>
+            <ul class="detail__list detail__list--solution">
+              @for (s of p.solutions; track s) {
+                <li>{{ s }}</li>
+              }
+            </ul>
+          </section>
+
+          <section>
+            <h2>Architecture overview</h2>
+            <p>{{ p.architecture }}</p>
+            <div class="detail__diagram" role="img" aria-label="Architecture diagram">
+              @for (layer of p.architectureDiagram; track layer; let last = $last) {
+                <div class="detail__layer">{{ layer }}</div>
+                @if (!last) {
+                  <div class="detail__arrow" aria-hidden="true">↓</div>
+                }
+              }
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail__aside">
+          <div class="card detail__panel">
+            <h3>Features</h3>
+            <ul class="detail__features">
+              @for (f of p.features; track f) {
+                <li>{{ f }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="card detail__panel">
+            <h3>Tech stack</h3>
+            <ul class="detail__stack">
+              @for (t of p.tech; track t) {
+                <li class="tag">{{ t }}</li>
+              }
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+} @else if (notFound()) {
+  <div class="container detail__missing">
+    <h1>Project not found</h1>
+    <p>The project you're looking for doesn't exist or was moved.</p>
+    <a routerLink="/" fragment="projects" class="btn btn--primary">Back to projects</a>
+  </div>
+} @else {
+  <div class="container detail__missing">
+    <div class="app-boot__spinner"></div>
+  </div>
+}
