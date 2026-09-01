@@ -63,6 +63,8 @@ salman-dev-portfolio/
 │   ├── main.ts
 │   └── styles.scss             # design tokens + global styles
 ├── server/                     # optional contact-form API (Express + MongoDB)
+├── api/
+│   └── github.ts               # serverless GitHub proxy (token stays server-side)
 ├── angular.json
 ├── ngsw-config.json            # service worker config
 ├── vercel.json                 # deployment config
@@ -107,7 +109,8 @@ npm run build:prod   # outputs to dist/salman-dev-portfolio/browser
 | Résumé PDF                 | replace `public/assets/resume/Salman-Barbhuiya-Resume.pdf` |
 | OG image                   | replace `public/assets/og-image.svg` (a 1200×630 PNG is recommended for best social previews) |
 
-> The GitHub username is read from `src/environments/environment.ts`. Unauthenticated GitHub API requests are rate-limited; the curated fallback in `github.data.ts` is shown automatically when the limit is hit.
+> The GitHub username is read from `src/environments/environment.ts`. See
+> [GitHub API rate limits](#-github-api-rate-limits) for how live data is kept working.
 
 ---
 
@@ -152,6 +155,51 @@ Without `MONGODB_URI`, the server validates and logs submissions but does not pe
 
 ---
 
+## 🔓 GitHub API rate limits
+
+Unauthenticated GitHub API requests are capped at **60/hour per IP**, and the
+GitHub section spends two of those per page load. Once the budget is gone GitHub
+returns `403` and the section drops to the curated fallback in `github.data.ts`.
+
+Three layers keep live data showing:
+
+| Layer | Where | Effect |
+| ----- | ----- | ------ |
+| Serverless proxy | `api/github.ts` | Authenticates server-side → **5,000/hour**, and the token never reaches the browser |
+| Edge cache | `s-maxage=3600` on the proxy response | GitHub is hit ~once an hour for the **whole site**, not per visitor |
+| localStorage cache | `GithubService` | A visitor's reloads reuse the result for an hour |
+
+If every layer fails, `GITHUB_FALLBACK` renders, so the section is never empty.
+
+### Setting the token
+
+The proxy works without a token, but only at the same 60/hour (shared across all
+visitors, which is worse). To get the real limit:
+
+1. Create a **fine-grained personal access token** at
+   [github.com/settings/tokens](https://github.com/settings/tokens) — no scopes
+   and no repository access are needed, since it only reads public data.
+2. In Vercel: **Project → Settings → Environment Variables**, add
+   `GITHUB_TOKEN` = your token (Production + Preview).
+3. Redeploy.
+
+Optionally set `GITHUB_USERNAME` too; it defaults to `SalmanKurshid`.
+
+> The username is fixed server-side on purpose — taking it from the query string
+> would let anyone spend your token on their own requests.
+
+Verify after deploying:
+
+```bash
+curl -s https://<your-domain>/api/github | head -c 200
+```
+
+`ng serve` has no functions runtime, so in dev the service calls `api.github.com`
+directly (`githubProxyUrl` is empty in `environment.ts`). Run `vercel dev` to
+exercise the proxy locally.
+
+---
+
 ## ☁️ Deploying to Vercel
 
 1. Push this repo to GitHub.
@@ -159,7 +207,10 @@ Without `MONGODB_URI`, the server validates and logs submissions but does not pe
 3. Vercel reads `vercel.json` automatically:
    - **Build Command:** `npm run build:prod`
    - **Output Directory:** `dist/salman-dev-portfolio/browser`
-4. Deploy. SPA routes are rewritten to `index.html`, and static assets get long-lived cache headers.
+4. Add the `GITHUB_TOKEN` environment variable (see
+   [GitHub API rate limits](#-github-api-rate-limits)).
+5. Deploy. SPA routes are rewritten to `index.html`, `/api/*` is excluded from that
+   rewrite so the proxy resolves, and static assets get long-lived cache headers.
 
 Or via CLI:
 
