@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { PortfolioService } from '@core/services/portfolio.service';
+import { SectionNavService } from '@core/services/section-nav.service';
 import { IconComponent } from '@shared/components/icon/icon.component';
 
 @Component({
@@ -18,10 +19,9 @@ export class FooterComponent {
   readonly navItems = this.portfolio.navItems;
   readonly year = new Date().getFullYear();
 
+  private readonly sectionNav = inject(SectionNavService);
+
   scrollTo(event: Event, fragment: string): void {
-    event.preventDefault();
-    const el = document.getElementById(fragment);
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    this.sectionNav.go(event, fragment);
   }
 }

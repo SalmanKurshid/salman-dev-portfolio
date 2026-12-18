@@ -1,15 +1,11 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  HostListener,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { PortfolioService } from '@core/services/portfolio.service';
+import { SectionNavService } from '@core/services/section-nav.service';
 import { ThemeService } from '@core/services/theme.service';
 import { ThemeToggleComponent } from '@shared/components/theme-toggle/theme-toggle.component';
+import { onWindowScroll } from '@shared/utils/window-scroll';
 
 @Component({
   selector: 'app-navbar',
@@ -30,10 +26,11 @@ export class NavbarComponent {
   readonly menuOpen = signal(false);
   readonly activeFragment = signal<string>('');
 
-  @HostListener('window:scroll')
-  onScroll(): void {
-    this.scrolled.set(window.scrollY > 24);
-    this.updateActiveSection();
+  constructor() {
+    onWindowScroll(() => {
+      this.scrolled.set(window.scrollY > 24);
+      this.updateActiveSection();
+    });
   }
 
   toggleMenu(): void {
@@ -44,14 +41,11 @@ export class NavbarComponent {
     this.menuOpen.set(false);
   }
 
+  private readonly sectionNav = inject(SectionNavService);
+
   scrollToFragment(event: Event, fragment: string): void {
-    event.preventDefault();
     this.closeMenu();
-    const el = document.getElementById(fragment);
-    if (!el) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    history.replaceState(null, '', `#${fragment}`);
+    this.sectionNav.go(event, fragment);
   }
 
   private updateActiveSection(): void {

@@ -87,24 +87,20 @@
       }
     </script>
 
-    <!-- Prevent theme flash: apply stored theme before first paint -->
+    <!-- Prevent theme flash: apply the stored (or system) theme before first paint -->
     <script>
       (function () {
         try {
           var t = localStorage.getItem('portfolio-theme');
-          if (t) document.documentElement.setAttribute('data-theme', t);
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
-    <app-root>
-      <!-- App shell: shown until Angular bootstraps -->
-      <div class="app-boot">
-        <div class="app-boot__spinner" aria-hidden="true"></div>
-        <p>Loading portfolio…</p>
-      </div>
-    </app-root>
-    <noscript>Please enable JavaScript to view this portfolio.</noscript>
+    <app-root></app-root>
   </body>
 </html>

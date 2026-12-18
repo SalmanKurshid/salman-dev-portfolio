@@ -1,23 +1,27 @@
 import {
-  AfterViewInit,
   Directive,
   ElementRef,
   Input,
   NgZone,
   OnDestroy,
+  afterNextRender,
   inject,
 } from '@angular/core';
 
 /**
- * Animates a number from 0 to [countUp] when the element enters the viewport.
- * Honors prefers-reduced-motion by setting the final value instantly.
+ * Counts a number up from 0 to [appCountUp] when the element enters the
+ * viewport, keeping the optional prefix (e.g. "~") and suffix (e.g. "%+").
+ *
+ * The host's own content should already be the final value, so prerendered
+ * HTML and no-JS readers see real numbers. The animation runs only in the
+ * browser, and not at all under prefers-reduced-motion.
  */
 @Directive({
   selector: '[appCountUp]',
   standalone: true,
 })
-export class CountUpDirective implements AfterViewInit, OnDestroy {
-  private readonly el = inject(ElementRef<HTMLElement>);
+export class CountUpDirective implements OnDestroy {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
   private observer?: IntersectionObserver;
   private frame = 0;
@@ -27,22 +31,22 @@ export class CountUpDirective implements AfterViewInit, OnDestroy {
   @Input() prefix = '';
   @Input() suffix = '';
 
-  ngAfterViewInit(): void {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  constructor() {
+    afterNextRender(() => this.init());
+  }
 
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+  private init(): void {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver === 'undefined') {
       this.render(this.target);
       return;
     }
 
-    this.render(0);
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            this.observer?.unobserve(this.el.nativeElement);
+            this.observer?.disconnect();
             this.animate();
           }
         }
@@ -57,23 +61,20 @@ export class CountUpDirective implements AfterViewInit, OnDestroy {
       const start = performance.now();
       const step = (now: number) => {
         const progress = Math.min((now - start) / this.duration, 1);
-        // easeOutCubic
-        const eased = 1 - Math.pow(1 - progress, 3);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
         this.render(Math.round(eased * this.target));
-        if (progress < 1) {
-          this.frame = requestAnimationFrame(step);
-        }
+        if (progress < 1) this.frame = requestAnimationFrame(step);
       };
       this.frame = requestAnimationFrame(step);
     });
   }
 
   private render(value: number): void {
-    this.el.nativeElement.textContent = `${this.prefix}${value.toLocaleString()}${this.suffix}`;
+    this.el.nativeElement.textContent = `${this.prefix}${value.toLocaleString('en')}${this.suffix}`;
   }
 
   ngOnDestroy(): void {
-    cancelAnimationFrame(this.frame);
+    if (this.frame) cancelAnimationFrame(this.frame);
     this.observer?.disconnect();
   }
 }

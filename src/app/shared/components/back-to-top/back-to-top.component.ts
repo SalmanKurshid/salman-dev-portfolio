@@ -1,9 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  HostListener,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+
+import { onWindowScroll } from '@shared/utils/window-scroll';
 
 /** Floating button that scrolls to the top once the user has scrolled down. */
 @Component({
@@ -60,13 +57,14 @@ import {
 export class BackToTopComponent {
   readonly visible = signal(false);
 
-  @HostListener('window:scroll')
-  onScroll(): void {
-    this.visible.set(window.scrollY > 600);
+  constructor() {
+    onWindowScroll(() => this.visible.set(window.scrollY > 600));
   }
 
   scrollTop(): void {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    // Move focus with the view so keyboard users continue from the top.
+    document.querySelector<HTMLElement>('.skip-link')?.focus({ preventScroll: true });
   }
 }

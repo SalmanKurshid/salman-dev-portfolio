@@ -1,24 +1,15 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  HostListener,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+
+import { onWindowScroll } from '@shared/utils/window-scroll';
 
 /** Thin gradient bar showing reading progress across the page. */
 @Component({
   selector: 'app-scroll-progress',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Decorative: reading position is already conveyed by the scrollbar.
   template: `
-    <div
-      class="scroll-progress"
-      role="progressbar"
-      aria-label="Page scroll progress"
-      [attr.aria-valuenow]="progress()"
-      aria-valuemin="0"
-      aria-valuemax="100"
-    >
+    <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress__bar" [style.transform]="'scaleX(' + progress() / 100 + ')'"></div>
     </div>
   `,
@@ -44,8 +35,11 @@ import {
 export class ScrollProgressComponent {
   readonly progress = signal(0);
 
-  @HostListener('window:scroll')
-  onScroll(): void {
+  constructor() {
+    onWindowScroll(() => this.update());
+  }
+
+  private update(): void {
     const doc = document.documentElement;
     const max = doc.scrollHeight - doc.clientHeight;
     const value = max > 0 ? (doc.scrollTop / max) * 100 : 0;
