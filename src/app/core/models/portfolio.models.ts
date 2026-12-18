@@ -108,15 +108,15 @@ export interface GithubRepo {
   readonly topics: readonly string[];
 }
 
+/** Live data from the GitHub API. There is deliberately no offline copy. */
 export interface GithubStats {
   readonly username: string;
   readonly profileUrl: string;
   readonly publicRepos: number;
   readonly followers: number;
-  readonly following: number;
   readonly totalStars: number;
-  readonly contributionsThisYear: number;
   readonly languageDistribution: readonly { name: string; percent: number; color: string }[];
+  /** Only repositories named in GITHUB_REPO_ALLOWLIST. */
   readonly featuredRepos: readonly GithubRepo[];
 }
 

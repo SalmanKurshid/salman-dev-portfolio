@@ -3,8 +3,8 @@
     <app-section-heading
       index="05"
       eyebrow="Open source"
-      title="GitHub activity"
-      subtitle="Live stats and featured repositories pulled from the GitHub API."
+      title="GitHub"
+      subtitle="Live numbers from the GitHub API, plus selected public repositories."
     />
 
     @if (stats(); as stats) {
@@ -12,60 +12,48 @@
         <div class="github__col">
           <div class="github__stats">
             <div class="card github__stat" appReveal>
-              <span class="github__stat-value" [appCountUp]="stats.publicRepos">0</span>
-              <span class="github__stat-label">Repositories</span>
+              <span class="github__stat-value" [appCountUp]="stats.publicRepos">{{ stats.publicRepos }}</span>
+              <span class="github__stat-label">Public repositories</span>
             </div>
             <div class="card github__stat" appReveal [revealDelay]="60">
-              <span class="github__stat-value" [appCountUp]="stats.totalStars">0</span>
-              <span class="github__stat-label">Total Stars</span>
-            </div>
-            <div class="card github__stat" appReveal [revealDelay]="120">
-              <span class="github__stat-value" [appCountUp]="stats.followers">0</span>
+              <span class="github__stat-value" [appCountUp]="stats.followers">{{ stats.followers }}</span>
               <span class="github__stat-label">Followers</span>
             </div>
-            <div class="card github__stat" appReveal [revealDelay]="180">
-              <span
-                class="github__stat-value"
-                [appCountUp]="stats.contributionsThisYear"
-                >0</span
-              >
-              <span class="github__stat-label">Contributions</span>
+            <div class="card github__stat" appReveal [revealDelay]="120">
+              <span class="github__stat-value" [appCountUp]="stats.totalStars">{{ stats.totalStars }}</span>
+              <span class="github__stat-label">Stars</span>
             </div>
           </div>
 
-          <div class="card github__langs" appReveal>
-            <h3>Language distribution</h3>
-            <div class="github__lang-bar" aria-hidden="true">
-              @for (lang of stats.languageDistribution; track lang.name) {
-                <span
-                  class="github__lang-seg"
-                  [style.width.%]="lang.percent"
-                  [style.background]="lang.color"
-                  [attr.title]="lang.name + ' ' + lang.percent + '%'"
-                ></span>
-              }
+          @if (stats.languageDistribution.length) {
+            <div class="card github__langs" appReveal>
+              <h3>Languages across public repositories</h3>
+              <div class="github__lang-bar" aria-hidden="true">
+                @for (lang of stats.languageDistribution; track lang.name) {
+                  <span
+                    class="github__lang-seg"
+                    [style.width.%]="lang.percent"
+                    [style.background]="lang.color"
+                  ></span>
+                }
+              </div>
+              <ul class="github__lang-legend">
+                @for (lang of stats.languageDistribution; track lang.name) {
+                  <li>
+                    <span class="github__lang-dot" [style.background]="lang.color" aria-hidden="true"></span>
+                    {{ lang.name }} <strong>{{ lang.percent }}%</strong>
+                  </li>
+                }
+              </ul>
             </div>
-            <ul class="github__lang-legend">
-              @for (lang of stats.languageDistribution; track lang.name) {
-                <li>
-                  <span class="github__lang-dot" [style.background]="lang.color"></span>
-                  {{ lang.name }} <strong>{{ lang.percent }}%</strong>
-                </li>
-              }
-            </ul>
-          </div>
+          }
         </div>
 
         <div class="github__repos">
           <div class="github__repos-head">
-            <h3>Featured repositories</h3>
-            <a
-              class="btn btn--ghost btn--sm"
-              [href]="stats.profileUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <app-icon name="github" [size]="16" /> View profile
+            <h3>Selected repositories</h3>
+            <a class="btn btn--ghost btn--sm" [href]="stats.profileUrl" target="_blank" rel="noopener noreferrer">
+              <app-icon name="github" [size]="16" /> View GitHub profile
             </a>
           </div>
 
@@ -83,13 +71,17 @@
                   <app-icon name="github" [size]="18" />
                   <span class="github__repo-name">{{ repo.name }}</span>
                 </div>
-                <p class="github__repo-desc">{{ repo.description }}</p>
+                @if (repo.description) {
+                  <p class="github__repo-desc">{{ repo.description }}</p>
+                }
                 <div class="github__repo-meta">
-                  <span class="github__repo-lang">
-                    <span class="github__repo-lang-dot"></span>{{ repo.language }}
-                  </span>
-                  <span><app-icon name="star" [size]="15" /> {{ repo.stars }}</span>
-                  <span><app-icon name="fork" [size]="15" /> {{ repo.forks }}</span>
+                  @if (repo.language) {
+                    <span class="github__repo-lang">
+                      <span class="github__repo-lang-dot" aria-hidden="true"></span>{{ repo.language }}
+                    </span>
+                  }
+                  <span><app-icon name="star" [size]="15" /> {{ repo.stars }} <span class="sr-only">stars</span></span>
+                  <span><app-icon name="fork" [size]="15" /> {{ repo.forks }} <span class="sr-only">forks</span></span>
                 </div>
               </a>
             }
@@ -97,11 +89,18 @@
         </div>
       </div>
     } @else {
-      <div class="github__stats">
-        @for (s of [0, 1, 2, 3]; track s) {
-          <div class="card github__stat"><app-skeleton width="60%" height="2rem" /></div>
-        }
-      </div>
+      @if (state().status === 'loading') {
+        <div class="github__stats" aria-hidden="true">
+          @for (s of [0, 1, 2]; track s) {
+            <div class="card github__stat"><app-skeleton width="60%" height="2rem" /></div>
+          }
+        </div>
+      }
+      <p class="github__fallback">
+        <a class="btn btn--ghost" [href]="profileUrl" target="_blank" rel="noopener noreferrer">
+          <app-icon name="github" [size]="18" /> View my GitHub profile
+        </a>
+      </p>
     }
   </div>
 </section>

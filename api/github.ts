@@ -4,7 +4,7 @@
  * The browser cannot call GitHub directly at any scale: unauthenticated requests
  * are capped at 60/hour per visitor IP, and the portfolio spends two of those on
  * every page load. Once the budget is gone GitHub answers 403 and the GitHub
- * section silently drops to curated fallback data.
+ * section drops to a bare profile link.
  *
  * Proxying through here fixes both halves of that. The request carries a
  * server-side token (5,000/hour, and the token never reaches the browser), and
@@ -28,7 +28,6 @@ const CACHE_CONTROL = 'public, s-maxage=3600, stale-while-revalidate=86400';
 interface GhUser {
   public_repos: number;
   followers: number;
-  following: number;
   html_url: string;
 }
 
@@ -92,7 +91,6 @@ export default async function handler(): Promise<Response> {
         user: {
           public_repos: user.public_repos,
           followers: user.followers,
-          following: user.following,
           html_url: user.html_url,
         },
         repos: repos.map((r) => ({
@@ -110,7 +108,8 @@ export default async function handler(): Promise<Response> {
       CACHE_CONTROL,
     );
   } catch (err) {
-    // Never cache a failure — the client falls back to curated data on its own.
+    // Never cache a failure. The client then tries GitHub directly, and if that
+    // fails too it shows only a link to the profile.
     return json({ error: (err as Error).message }, 502, 'no-store');
   }
 }

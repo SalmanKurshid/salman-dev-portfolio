@@ -16,8 +16,15 @@
 
 .github__stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
+
+  @media (max-width: 420px) {
+    grid-template-columns: 1fr;
+  }
+}
+.github__fallback {
+  margin-top: 1.5rem;
 }
 .github__stat {
   padding: 1.5rem;
