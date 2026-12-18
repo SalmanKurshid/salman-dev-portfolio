@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Salman Barbhuiya — Senior Full Stack Software Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Salman Barbhuiya — Full Stack AI Engineer">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0a0b0d"/>
@@ -15,7 +15,7 @@
   <rect width="1200" height="630" fill="url(#grid)"/>
   <circle cx="1050" cy="80" r="280" fill="#10b981" opacity="0.16"/>
   <circle cx="120" cy="560" r="240" fill="#2dd4bf" opacity="0.12"/>
-  <text x="90" y="200" font-family="JetBrains Mono, monospace" font-size="28" fill="#2dd4bf">&lt;/&gt; Senior Full Stack Software Engineer</text>
+  <text x="90" y="200" font-family="JetBrains Mono, monospace" font-size="28" fill="#2dd4bf">&lt;/&gt; Full Stack AI Engineer</text>
   <text x="86" y="300" font-family="Sora, sans-serif" font-size="84" font-weight="800" fill="#f2f5f4">Salman Barbhuiya</text>
   <g font-family="Inter, sans-serif" font-size="30" fill="#aeb6b4">
     <text x="90" y="372">Building production platforms with TypeScript, Angular,</text>

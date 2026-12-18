@@ -1,6 +1,6 @@
 # Salman Barbhuiya — Portfolio
 
-Personal portfolio of **Salman Barbhuiya, Senior Full Stack Software Engineer**: production platforms with TypeScript, Angular, Node.js and Python, most recently generative AI features for an AI agent platform.
+Personal portfolio of **Salman Barbhuiya, Full Stack AI Engineer**: production platforms with TypeScript, Angular, Node.js and Python, most recently generative AI features for an AI agent platform.
 
 Built with **Angular 19** (standalone components, **Signals**, `OnPush`) and SCSS, **prerendered at build time** so every page ships as full HTML for recruiters, search engines and link previews. Live at <https://salman-barbhuiya-portfolio.vercel.app>.
 

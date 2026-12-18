@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 
 export const SITE_URL = 'https://salman-barbhuiya-portfolio.vercel.app';
 export const SITE_NAME = 'Salman Barbhuiya';
-export const SITE_TITLE = 'Salman Barbhuiya — Senior Full Stack Software Engineer';
+export const SITE_TITLE = 'Salman Barbhuiya — Full Stack AI Engineer';
 export const SITE_DESCRIPTION =
   'Senior full stack engineer building production platforms with TypeScript, Angular, Node.js and Python, most recently generative AI features.';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/og-image.png`;

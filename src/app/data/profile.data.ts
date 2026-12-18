@@ -7,7 +7,7 @@ import { NavItem, Profile } from '@core/models/portfolio.models';
 export const PROFILE: Profile = {
   name: 'Salman Barbhuiya',
   fullName: 'Salman Kurshid Barbhuiya',
-  title: 'Senior Full Stack Software Engineer',
+  title: 'Full Stack AI Engineer',
   tagline:
     'Senior full stack engineer building production platforms with TypeScript, Angular, Node.js and Python, most recently generative AI features for an AI agent platform.',
   summary:
