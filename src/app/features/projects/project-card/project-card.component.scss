@@ -10,7 +10,7 @@
 
   &:hover {
     transform: translateY(-6px);
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-color: color-mix(in srgb, var(--project-accent, var(--accent)) 45%, var(--border));
     box-shadow: var(--shadow-lg);
   }
   &:hover .project-card__media img {
@@ -25,7 +25,7 @@
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--accent) 22%, var(--surface-2)),
+    color-mix(in srgb, var(--project-accent, var(--accent)) 22%, var(--surface-2)),
     var(--surface-2)
   );
 
@@ -49,8 +49,9 @@
 }
 .project-card__featured {
   left: 0.85rem;
-  color: #fff;
-  background: color-mix(in srgb, var(--accent) 85%, transparent);
+  /* Fixed light teal + dark text: ≥12:1 regardless of the project colour. */
+  color: #04201b;
+  background: #5eead4;
 }
 .project-card__year {
   right: 0.85rem;
