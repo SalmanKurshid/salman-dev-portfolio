@@ -8,7 +8,6 @@ import { ExperienceComponent } from '@features/experience/experience.component';
 import { ProjectsComponent } from '@features/projects/projects.component';
 import { GithubComponent } from '@features/github/github.component';
 import { ResumeComponent } from '@features/resume/resume.component';
-import { TestimonialsComponent } from '@features/testimonials/testimonials.component';
 import { ContactComponent } from '@features/contact/contact.component';
 
 @Component({
@@ -23,7 +22,6 @@ import { ContactComponent } from '@features/contact/contact.component';
     ProjectsComponent,
     GithubComponent,
     ResumeComponent,
-    TestimonialsComponent,
     ContactComponent,
   ],
   template: `
@@ -34,7 +32,6 @@ import { ContactComponent } from '@features/contact/contact.component';
     <app-projects />
     <app-github />
     <app-resume />
-    <app-testimonials />
     <app-contact />
   `,
 })

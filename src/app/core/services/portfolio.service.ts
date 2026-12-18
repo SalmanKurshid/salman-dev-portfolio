@@ -1,15 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 
-import {
-  Profile,
-  SkillCategory,
-  Testimonial,
-  TimelineItem,
-  NavItem,
-} from '@core/models/portfolio.models';
+import { Profile, SkillCategory, TimelineItem, NavItem } from '@core/models/portfolio.models';
 import { NAV_ITEMS, PROFILE } from '@data/profile.data';
 import { SKILL_CATEGORIES, TIMELINE } from '@data/skills.data';
-import { TESTIMONIALS } from '@data/testimonials.data';
 
 /**
  * Read-only source of truth for static portfolio content. Exposes everything
@@ -22,6 +15,4 @@ export class PortfolioService {
   readonly skillCategories =
     signal<readonly SkillCategory[]>(SKILL_CATEGORIES).asReadonly();
   readonly timeline = signal<readonly TimelineItem[]>(TIMELINE).asReadonly();
-  readonly testimonials =
-    signal<readonly Testimonial[]>(TESTIMONIALS).asReadonly();
 }

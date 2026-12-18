@@ -98,16 +98,6 @@ export interface Project {
   readonly company?: string;
 }
 
-export interface Testimonial {
-  readonly id: string;
-  readonly name: string;
-  readonly role: string;
-  readonly company: string;
-  readonly avatar: string;
-  readonly relationship: 'manager' | 'colleague' | 'client';
-  readonly quote: string;
-}
-
 export interface GithubRepo {
   readonly name: string;
   readonly description: string;
