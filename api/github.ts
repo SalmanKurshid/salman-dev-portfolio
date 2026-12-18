@@ -77,7 +77,12 @@ function json(body: unknown, status: number, cache: string): Response {
   });
 }
 
-export default async function handler(): Promise<Response> {
+/**
+ * Vercel runs a default-exported function as a Node `(req, res)` handler and
+ * ignores a returned Response, so the function crashed. Named HTTP-method
+ * exports use the Web Request/Response signature instead.
+ */
+export async function GET(): Promise<Response> {
   try {
     const [user, repos] = await Promise.all([
       getJson<GhUser>(`/users/${USERNAME}`),
