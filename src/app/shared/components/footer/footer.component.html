@@ -20,7 +20,7 @@
     </div>
 
     <nav class="footer__nav" aria-label="Footer">
-      <h3>Navigation</h3>
+      <h2 class="footer__heading">Navigation</h2>
       <ul>
         @for (item of navItems(); track item.fragment) {
           <li>
@@ -33,7 +33,7 @@
     </nav>
 
     <div class="footer__contact">
-      <h3>Get in touch</h3>
+      <h2 class="footer__heading">Get in touch</h2>
       <a class="footer__email" [href]="'mailto:' + profile().email">{{ profile().email }}</a>
       <p class="footer__location">{{ profile().location }}</p>
       <a class="btn btn--ghost btn--sm" [href]="profile().resumeUrl" download>Download Résumé</a>

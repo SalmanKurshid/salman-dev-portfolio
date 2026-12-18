@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SwUpdate } from '@angular/service-worker';
 
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
@@ -32,4 +33,13 @@ import { ThemeService } from './core/services/theme.service';
 export class AppComponent {
   // Eagerly construct the theme service so the initial theme is applied.
   private readonly theme = inject(ThemeService);
+
+  constructor() {
+    // A new deploy is picked up on the next reload by default. If the cached
+    // version can no longer be served (e.g. files were evicted), reload now.
+    const sw = inject(SwUpdate);
+    if (sw.isEnabled) {
+      sw.unrecoverable.subscribe(() => document.location.reload());
+    }
+  }
 }

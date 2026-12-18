@@ -42,7 +42,9 @@
   --border-strong: rgba(255, 255, 255, 0.16);
   --text-primary: #f2f5f4;
   --text-secondary: #aeb6b4;
-  --text-muted: #767e7d;
+  --text-muted: #868e8d; /* ≥4.7:1 on every dark surface (WCAG AA) */
+  --success: #34d399;
+  --danger: #f87171;
   color-scheme: dark;
 }
 
@@ -58,8 +60,12 @@
   --border-strong: rgba(15, 30, 25, 0.18);
   --text-primary: #0f1a17;
   --text-secondary: #41504b;
-  --text-muted: #6a7570;
-  --accent: #0d9488;
+  --text-muted: #5b6661; /* ≥5.1:1 on every light surface (WCAG AA) */
+  --success: #047857;
+  --danger: #b91c1c;
+  --accent: #0f766e; /* teal-700: 5.5:1 as text on white */
+  /* Darker stops so gradient headings and stats keep ≥4.5:1 on light surfaces. */
+  --gradient-text: linear-gradient(120deg, #047857 0%, #0f766e 50%, #0e7490 100%);
   --accent-2: #059669;
   --shadow-md: 0 12px 30px -14px rgba(15, 40, 30, 0.25);
   --shadow-lg: 0 30px 60px -22px rgba(15, 40, 30, 0.28);
@@ -160,6 +166,11 @@ h4 {
 }
 
 /* --------------------------- Layout -------------------------------- */
+/* Reserve the viewport for routed content so lazily-loaded pages don't push the footer (CLS). */
+#main {
+  min-height: 100vh;
+}
+
 .container {
   width: min(var(--maxw), 92vw);
   margin-inline: auto;
@@ -359,7 +370,7 @@ section[tabindex='-1']:focus {
   left: 1rem;
   z-index: 200;
   padding: 0.7rem 1.1rem;
-  background: var(--accent);
+  background: #2dd4bf;
   color: #04201b;
   border-radius: 0 0 10px 10px;
   text-decoration: none;

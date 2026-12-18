@@ -18,7 +18,7 @@ export const PROFILE: Profile = {
   availability: 'available',
   availabilityLabel: 'Open to new opportunities',
   resumeUrl: 'assets/resume/Salman_Barbhuiya_Senior_Full_Stack_Engineer.pdf',
-  avatarUrl: 'assets/images/avatar.jpg',
+  avatarUrl: 'assets/images/avatar.webp',
   socials: [
     { label: 'GitHub', url: 'https://github.com/SalmanKurshid', icon: 'github' },
     {

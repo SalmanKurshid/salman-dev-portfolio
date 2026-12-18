@@ -1,12 +1,17 @@
 {
   "$schema": "./node_modules/@angular/service-worker/config/schema.json",
-  "index": "/index.html",
+  "appData": {
+    "version": "2.0.0",
+    "description": "Résumé refresh: senior full stack + generative AI, prerendered pages"
+  },
+  "index": "/index.csr.html",
+  "navigationRequestStrategy": "freshness",
   "assetGroups": [
     {
       "name": "app",
       "installMode": "prefetch",
       "resources": {
-        "files": ["/favicon.svg", "/index.html", "/manifest.webmanifest", "/*.css", "/*.js"]
+        "files": ["/favicon.svg", "/index.csr.html", "/manifest.webmanifest", "/*.css", "/*.js"]
       }
     },
     {
