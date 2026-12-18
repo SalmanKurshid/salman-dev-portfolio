@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" width="600" height="338" role="img" aria-label="Abstract cover: connected agent nodes around a central hub">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0b0d"/><stop offset="1" stop-color="#0f1714"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".35"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="600" height="338" fill="url(#bg)"/>
+  <rect width="600" height="338" fill="url(#grid)"/>
+  <circle cx="300" cy="169" r="150" fill="url(#glow)"/>
+  <g><line x1="300" y1="169" x2="150" y2="90" stroke="url(#ac)" stroke-width="2" stroke-opacity=".7"/><line x1="300" y1="169" x2="160" y2="250" stroke="url(#ac)" stroke-width="2" stroke-opacity=".7"/><line x1="300" y1="169" x2="450" y2="80" stroke="url(#ac)" stroke-width="2" stroke-opacity=".7"/><line x1="300" y1="169" x2="460" y2="250" stroke="url(#ac)" stroke-width="2" stroke-opacity=".7"/><line x1="300" y1="169" x2="300" y2="40" stroke="url(#ac)" stroke-width="2" stroke-opacity=".7"/><line x1="300" y1="169" x2="300" y2="300" stroke="url(#ac)" stroke-width="2" stroke-opacity=".7"/></g>
+  <path d="M150 90 Q225 20 300 40 M460 250 Q380 320 300 300" fill="none" stroke="#5eead4" stroke-opacity=".35" stroke-dasharray="4 6" stroke-width="2"/>
+  <g><circle cx="150" cy="90" r="14" fill="#111316" stroke="#2dd4bf" stroke-width="2"/><circle cx="150" cy="90" r="5" fill="#2dd4bf"/><circle cx="160" cy="250" r="14" fill="#111316" stroke="#2dd4bf" stroke-width="2"/><circle cx="160" cy="250" r="5" fill="#2dd4bf"/><circle cx="450" cy="80" r="14" fill="#111316" stroke="#2dd4bf" stroke-width="2"/><circle cx="450" cy="80" r="5" fill="#2dd4bf"/><circle cx="460" cy="250" r="14" fill="#111316" stroke="#2dd4bf" stroke-width="2"/><circle cx="460" cy="250" r="5" fill="#2dd4bf"/><circle cx="300" cy="40" r="14" fill="#111316" stroke="#2dd4bf" stroke-width="2"/><circle cx="300" cy="40" r="5" fill="#2dd4bf"/><circle cx="300" cy="300" r="14" fill="#111316" stroke="#2dd4bf" stroke-width="2"/><circle cx="300" cy="300" r="5" fill="#2dd4bf"/></g>
+  <circle cx="300" cy="169" r="38" fill="url(#ac)"/>
+  <path d="M300 147l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#04201b"/>
+</svg>

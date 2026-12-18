@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" width="600" height="338" role="img" aria-label="Abstract cover: concentric targeting rings over a dotted map grid">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0b0d"/><stop offset="1" stop-color="#0f1714"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#10b981" stop-opacity=".35"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+    <pattern id="dots" x="24" y="18" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.6" fill="#ffffff" fill-opacity=".14"/></pattern>
+  </defs>
+  <rect width="600" height="338" fill="url(#bg)"/>
+  <rect width="600" height="338" fill="url(#grid)"/>
+  <rect width="600" height="338" fill="url(#dots)"/>
+  <circle cx="330" cy="170" r="130" fill="url(#glow)"/>
+  <g fill="none" stroke="#10b981">
+    <circle cx="330" cy="170" r="110" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="330" cy="170" r="74" stroke-opacity=".45" stroke-width="2"/>
+    <circle cx="330" cy="170" r="40" stroke-opacity=".8" stroke-width="2.5"/>
+  </g>
+  <circle cx="140" cy="110" r="46" fill="none" stroke="#f87171" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M330 120a24 24 0 0 1 24 24c0 18-24 44-24 44s-24-26-24-44a24 24 0 0 1 24-24z" fill="url(#ac)"/>
+  <circle cx="330" cy="144" r="8" fill="#04201b"/>
+  <g fill="#2dd4bf"><circle cx="470" cy="90" r="6"/><circle cx="500" cy="230" r="6"/><circle cx="210" cy="260" r="6"/></g>
+</svg>
