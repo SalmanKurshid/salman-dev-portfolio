@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-/** Shimmering placeholder used while async content loads. */
+/** Shimmering loading block shown while async content loads. */
 @Component({
   selector: 'app-skeleton',
   standalone: true,

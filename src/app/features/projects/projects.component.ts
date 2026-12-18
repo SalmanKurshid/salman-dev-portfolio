@@ -54,14 +54,14 @@ export class ProjectsComponent {
     backend: 'Backend',
   };
 
-  /** Filters are derived from the categories actually present in the data. */
+  /** Filters are derived from the categories that appear in the data. */
   readonly filters = computed<readonly { key: Filter; label: string }[]>(() => {
-    const present = new Set(this.state().items.map((p) => p.category));
+    const inData = new Set(this.state().items.map((p) => p.category));
     const order: ProjectCategory[] = ['ai', 'fullstack', 'frontend', 'backend'];
     return [
       { key: 'all' as Filter, label: 'All' },
       ...order
-        .filter((c) => present.has(c))
+        .filter((c) => inData.has(c))
         .map((c) => ({ key: c as Filter, label: this.filterLabels[c] })),
     ];
   });
