@@ -191,8 +191,14 @@
   background: var(--surface-2);
 }
 
+.hero__chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .hero__chip {
   position: absolute;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

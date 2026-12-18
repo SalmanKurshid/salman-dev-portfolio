@@ -13,18 +13,24 @@ export interface SocialLink {
 export interface Stat {
   readonly label: string;
   readonly value: number;
-  readonly suffix?: string;
+  /** Rendered before the number, e.g. "~" for approximate figures. */
   readonly prefix?: string;
+  readonly suffix?: string;
 }
 
 export interface Profile {
+  /** Display name. */
   readonly name: string;
+  /** Legal full name, used in structured data. */
+  readonly fullName: string;
   readonly title: string;
   readonly tagline: string;
+  /** First-person "About" paragraph. */
   readonly summary: string;
   readonly location: string;
+  /** e.g. "Open to remote roles and relocation". */
+  readonly workPreference: string;
   readonly email: string;
-  readonly phone?: string;
   readonly availability: 'available' | 'open' | 'unavailable';
   readonly availabilityLabel: string;
   readonly resumeUrl: string;
@@ -34,20 +40,19 @@ export interface Profile {
   readonly techHighlights: readonly string[];
 }
 
-export type SkillCategoryKey = 'frontend' | 'backend' | 'database' | 'tools';
-
-export interface Skill {
-  readonly name: string;
-  /** Proficiency 0–100, used by the animated progress indicators. */
-  readonly level: number;
-  readonly icon: string;
-}
+export type SkillCategoryKey =
+  | 'ai'
+  | 'languages'
+  | 'frontend'
+  | 'backend'
+  | 'data'
+  | 'tools'
+  | 'earlier';
 
 export interface SkillCategory {
   readonly key: SkillCategoryKey;
   readonly title: string;
-  readonly description: string;
-  readonly skills: readonly Skill[];
+  readonly skills: readonly string[];
 }
 
 export interface Experience {
@@ -70,7 +75,7 @@ export interface TimelineItem {
   readonly description: string;
 }
 
-export type ProjectCategory = 'fullstack' | 'frontend' | 'backend' | 'realtime';
+export type ProjectCategory = 'ai' | 'fullstack' | 'frontend' | 'backend';
 
 export interface Project {
   readonly slug: string;
@@ -79,14 +84,17 @@ export interface Project {
   readonly description: string;
   readonly category: ProjectCategory;
   readonly featured: boolean;
-  readonly year: string;
+  /** Optional — omitted where no year has been confirmed. */
+  readonly year?: string;
   readonly image: string;
+  /** Alt text for the cover image. */
+  readonly imageAlt: string;
   readonly accent: string;
+  /** What I built — one bullet per contribution. */
   readonly features: readonly string[];
-  readonly challenges: readonly string[];
-  readonly solutions: readonly string[];
-  readonly architecture: string;
-  readonly architectureDiagram: readonly string[];
+  /** Optional architecture summary and layer diagram. */
+  readonly architecture?: string;
+  readonly architectureDiagram?: readonly string[];
   readonly tech: readonly string[];
   /** Optional — omit for proprietary / NDA work that has no public repo. */
   readonly githubUrl?: string;
@@ -125,6 +133,8 @@ export interface ContactPayload {
   readonly email: string;
   readonly subject: string;
   readonly message: string;
+  /** Spam honeypot. Hidden from people; bots that fill it get dropped by Web3Forms. */
+  readonly botcheck: string;
 }
 
 export interface NavItem {

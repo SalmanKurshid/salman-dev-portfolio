@@ -4,18 +4,19 @@
   [revealDelay]="index * 70"
   [style.--accent]="project.accent"
 >
-  <a class="project-card__media" [routerLink]="['/projects', project.slug]" [attr.aria-label]="'View ' + project.title">
-    <img
-      [src]="project.image"
-      [alt]="project.title + ' preview'"
-      loading="lazy"
-      width="600"
-      height="340"
-    />
+  <a
+    class="project-card__media"
+    [routerLink]="['/projects', project.slug]"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <img [src]="project.image" alt="" loading="lazy" decoding="async" width="600" height="338" />
     @if (project.featured) {
       <span class="project-card__featured">★ Featured</span>
     }
-    <span class="project-card__year">{{ project.year }}</span>
+    @if (project.year) {
+      <span class="project-card__year">{{ project.year }}</span>
+    }
   </a>
 
   <div class="project-card__body">
@@ -32,7 +33,11 @@
     </ul>
 
     <div class="project-card__actions">
-      <a class="project-card__link" [routerLink]="['/projects', project.slug]">
+      <a
+        class="project-card__link"
+        [routerLink]="['/projects', project.slug]"
+        [attr.aria-label]="'Case study: ' + project.title"
+      >
         Case study
         <app-icon name="arrow" [size]="16" />
       </a>
@@ -62,7 +67,7 @@
         </div>
       } @else if (project.proprietary) {
         <span class="project-card__private" [title]="(project.company || 'Proprietary') + ' — private project'">
-          🔒 {{ project.company || 'Proprietary' }}
+          <span aria-hidden="true">🔒</span> Proprietary · {{ project.company || 'Private' }}
         </span>
       }
     </div>

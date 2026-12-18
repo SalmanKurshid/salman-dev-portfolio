@@ -4,12 +4,12 @@
       index="06"
       eyebrow="Résumé"
       title="My résumé at a glance"
-      subtitle="A quick summary of where I am — download the full PDF for the complete picture."
+      subtitle="A quick summary. Download the PDF for the full picture."
     />
 
     <div class="resume__grid">
       <div class="resume__preview card" appReveal>
-        <div class="resume__doc">
+        <div class="resume__doc" aria-hidden="true">
           <div class="resume__doc-head">
             <h3>{{ profile().name }}</h3>
             <p>{{ profile().title }}</p>
@@ -24,8 +24,8 @@
             <h4>Core skills</h4>
             <div class="resume__doc-skills">
               @for (cat of categories(); track cat.key) {
-                @for (skill of cat.skills.slice(0, 3); track skill.name) {
-                  <span>{{ skill.name }}</span>
+                @for (skill of cat.skills.slice(0, 3); track skill) {
+                  <span>{{ skill }}</span>
                 }
               }
             </div>
@@ -40,10 +40,10 @@
                 d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3 1.4 1.42L12 17.4l-4.7-4.7 1.4-1.41 2.3 2.3V4a1 1 0 0 1 1-1ZM5 19h14v2H5z"
               />
             </svg>
-            Download PDF
+            Download résumé (PDF)
           </a>
           <a class="btn btn--outline" [href]="profile().resumeUrl" target="_blank" rel="noopener">
-            Open in new tab
+            Open résumé in a new tab
           </a>
         </div>
       </div>

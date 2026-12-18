@@ -18,9 +18,12 @@ export class ResumeComponent {
   readonly categories = this.portfolio.skillCategories;
 
   readonly summary = [
-    { label: 'Experience', value: '4+ years building MEAN-stack applications' },
-    { label: 'Focus', value: 'Angular architecture & Node.js REST APIs' },
-    { label: 'Strengths', value: 'Reusable components, performance, accessibility' },
-    { label: 'Availability', value: 'Open to full-time & contract roles' },
+    { label: 'Experience', value: '5+ years building production advertising-technology platforms' },
+    { label: 'Most recent', value: 'Generative AI features for Zimmer, an AI agent platform' },
+    { label: 'Stack', value: 'TypeScript, Angular, Node.js, Python, PostgreSQL' },
+    {
+      label: 'Availability',
+      value: `${this.profile().availabilityLabel}. ${this.profile().workPreference}.`,
+    },
   ];
 }

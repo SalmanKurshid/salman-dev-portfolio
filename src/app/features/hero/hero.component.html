@@ -58,20 +58,23 @@
         <img
           class="hero__avatar"
           [src]="profile().avatarUrl"
-          [alt]="profile().name + ' — ' + profile().title"
+          [alt]="'Portrait of ' + profile().name"
           width="360"
           height="360"
           fetchpriority="high"
+          decoding="async"
         />
-        <div class="hero__chip hero__chip--1 glass">
-          <span class="hero__chip-emoji">⚡</span> Angular Expert
-        </div>
-        <div class="hero__chip hero__chip--2 glass">
-          <span class="hero__chip-emoji">🚀</span> Node.js APIs
-        </div>
-        <div class="hero__chip hero__chip--3 glass">
-          <span class="hero__chip-emoji">🧩</span> Reusable Architecture
-        </div>
+        <ul class="hero__chips" aria-label="Focus areas">
+          <li class="hero__chip hero__chip--1 glass">
+            <span class="hero__chip-emoji" aria-hidden="true">✨</span> Generative AI features
+          </li>
+          <li class="hero__chip hero__chip--2 glass">
+            <span class="hero__chip-emoji" aria-hidden="true">🚀</span> Node.js &amp; Python APIs
+          </li>
+          <li class="hero__chip hero__chip--3 glass">
+            <span class="hero__chip-emoji" aria-hidden="true">🧩</span> Reusable Angular architecture
+          </li>
+        </ul>
       </div>
     </div>
   </div>
@@ -84,7 +87,7 @@
           [appCountUp]="stat.value"
           [prefix]="stat.prefix ?? ''"
           [suffix]="stat.suffix ?? ''"
-          >0</span
+          >{{ stat.prefix ?? '' }}{{ stat.value }}{{ stat.suffix ?? '' }}</span
         >
         <span class="hero__stat-label">{{ stat.label }}</span>
       </li>

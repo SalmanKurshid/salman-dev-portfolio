@@ -10,6 +10,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 
 import { DataService } from '@core/services/data.service';
+import { ProjectCategory } from '@core/models/portfolio.models';
 import { SeoService } from '@core/services/seo.service';
 import { IconComponent } from '@shared/components/icon/icon.component';
 
@@ -40,6 +41,17 @@ export class ProjectDetailComponent {
   readonly notFound = computed(
     () => this.projects().length > 0 && !this.project(),
   );
+
+  private static readonly CATEGORY_LABELS: Record<ProjectCategory, string> = {
+    ai: 'Generative AI',
+    fullstack: 'Full-stack',
+    frontend: 'Frontend',
+    backend: 'Backend',
+  };
+
+  categoryLabel(category: ProjectCategory): string {
+    return ProjectDetailComponent.CATEGORY_LABELS[category];
+  }
 
   constructor() {
     effect(() => {

@@ -48,16 +48,16 @@ export class ProjectsComponent {
   readonly query = signal('');
 
   private readonly filterLabels: Record<ProjectCategory, string> = {
+    ai: 'Generative AI',
     fullstack: 'Full-Stack',
     frontend: 'Frontend',
     backend: 'Backend',
-    realtime: 'Real-Time',
   };
 
   /** Filters are derived from the categories actually present in the data. */
   readonly filters = computed<readonly { key: Filter; label: string }[]>(() => {
     const present = new Set(this.state().items.map((p) => p.category));
-    const order: ProjectCategory[] = ['fullstack', 'frontend', 'backend', 'realtime'];
+    const order: ProjectCategory[] = ['ai', 'fullstack', 'frontend', 'backend'];
     return [
       { key: 'all' as Filter, label: 'All' },
       ...order

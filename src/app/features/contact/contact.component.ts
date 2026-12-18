@@ -42,6 +42,7 @@ export class ContactComponent {
     email: ['', [Validators.required, Validators.email]],
     subject: ['', [Validators.required, Validators.minLength(3)]],
     message: ['', [Validators.required, Validators.minLength(10)]],
+    botcheck: [false],
   });
 
   controlInvalid(name: keyof typeof this.form.controls): boolean {
@@ -68,7 +69,8 @@ export class ContactComponent {
     this.state.set('sending');
     this.feedback.set('');
 
-    this.contact.send(this.form.getRawValue()).subscribe((result) => {
+    const { botcheck, ...fields } = this.form.getRawValue();
+    this.contact.send({ ...fields, botcheck: botcheck ? 'on' : '' }).subscribe((result) => {
       if (result.ok) {
         this.state.set('success');
         this.feedback.set(result.message);

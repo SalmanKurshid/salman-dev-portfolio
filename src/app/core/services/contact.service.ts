@@ -44,8 +44,9 @@ export class ContactService {
         name: payload.name,
         email: payload.email,
         message: payload.message,
-        // Honeypot — bots fill this, humans never see it.
-        botcheck: '',
+        // Honeypot: Web3Forms rejects the submission when this is non-empty.
+        // It comes from a hidden checkbox in the form that only bots tick.
+        botcheck: payload.botcheck,
       })
       .pipe(
         map((res) => ({ ok: res.success, message: res.success ? SUCCESS_MESSAGE : ERROR_MESSAGE })),

@@ -4,36 +4,20 @@
       index="02"
       eyebrow="Tech stack"
       title="Skills & technologies"
-      subtitle="The tools I reach for to design, build, and ship full-stack web applications."
+      subtitle="What I use to design, build and ship production platforms, grouped by area."
     />
 
-    <div #grid class="skills__grid">
+    <div class="skills__grid">
       @for (category of categories(); track category.key) {
-        <article class="skills__card card" appReveal>
-          <header class="skills__card-head">
-            <span class="skills__card-key">{{ category.key }}</span>
-            <h3>{{ category.title }}</h3>
-            <p>{{ category.description }}</p>
-          </header>
-
-          <ul class="skills__list">
-            @for (skill of category.skills; track skill.name) {
-              <li class="skills__item">
-                <div class="skills__item-top">
-                  <span class="skills__name">{{ skill.name }}</span>
-                  <span class="skills__level">{{ skill.level }}%</span>
-                </div>
-                <div
-                  class="skills__bar"
-                  role="progressbar"
-                  [attr.aria-valuenow]="skill.level"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  [attr.aria-label]="skill.name + ' proficiency'"
-                >
-                  <span class="skills__bar-fill" [style.--level]="skill.level"></span>
-                </div>
-              </li>
+        <article
+          class="skills__card card"
+          [class.skills__card--wide]="category.key === 'ai'"
+          appReveal
+        >
+          <h3 class="skills__title" [id]="'skills-' + category.key">{{ category.title }}</h3>
+          <ul class="skills__chips" [attr.aria-labelledby]="'skills-' + category.key">
+            @for (skill of category.skills; track skill) {
+              <li class="tag">{{ skill }}</li>
             }
           </ul>
         </article>

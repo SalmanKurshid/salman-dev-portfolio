@@ -1,28 +1,47 @@
 [
   {
     "id": "exp-silverpush",
-    "role": "Software Engineer",
+    "role": "Senior Software Engineer",
     "company": "Silverpush",
     "location": "Gurugram, India",
     "start": "Mar 2022",
-    "end": "Present",
-    "current": true,
-    "summary": "Lead MEAN-stack development on AI-powered contextual video advertising platforms that serve thousands of daily active users, owning reusable Angular architecture and Node.js services.",
+    "end": "Dec 2026",
+    "current": false,
+    "summary": "AI-powered contextual video advertising company.",
     "responsibilities": [
-      "Architected and delivered 15+ production projects — ACM (Campaign Management), Reporting Dashboard, Crafters, Cosmic, and Chocolate — with modular, scalable codebases and on-time releases.",
-      "Led MEAN-stack development (Angular, React, Node.js, Express, MongoDB, PostgreSQL, MySQL) for robust advertising-tech platforms.",
-      "Designed RESTful APIs and integrated third-party advertising platforms (Facebook Ads, Taboola).",
-      "Mentored junior developers on Angular best practices, RxJS patterns, and API integration; ran systematic code reviews.",
-      "Managed server configuration, performance monitoring, and incident troubleshooting."
+      "Developed generative AI features in Python with LangChain and LangGraph, along with FastAPI and Flask services, integrating OpenAI, Anthropic Claude and Google Gemini APIs.",
+      "Shipped production advertising products end to end (ACM, Zimmer, Cosmic, Crafters, Chocolate) across Angular front ends, Node.js/Express services and MongoDB, PostgreSQL and Redis.",
+      "Led development of multiple products in teams of 3–4 engineers, from requirements to production release with product managers, designers and QA in Agile sprints.",
+      "Integrated the TikTok Business API audience-size estimation endpoint, including the OAuth 2.0 authorisation flow and targeting-ID retrieval.",
+      "Contributed to an insurance management platform, deploying Next.js, Apache Superset, HashiCorp Vault and Keycloak on Kubernetes alongside PostgreSQL, a Kong API gateway and microservices.",
+      "Led systematic code reviews and mentored junior developers on Angular, RxJS and API integration."
     ],
     "achievements": [
-      "Reduced manual campaign setup time by ~40% through third-party ad-platform integrations.",
-      "Cut UI development effort ~30% across teams with reusable Angular component libraries and shared services.",
-      "Maintained 99%+ application uptime across production platforms.",
-      "Adopted AI-assisted workflows (Copilot/Codex, Claude, ChatGPT), accelerating feature delivery and code quality.",
-      "Recognized as Employee of the Quarter for project success and cross-team collaboration."
+      "Designed and built REST APIs and direct integrations with Facebook Ads and Taboola, reducing manual campaign setup time by ~40%.",
+      "Introduced a shared library of reusable Angular components and services adopted across teams, cutting UI development effort by ~30%.",
+      "Handled server configuration, monitoring and incident troubleshooting for 99%+ application uptime.",
+      "Employee of the Quarter (2023)."
     ],
-    "tech": ["Angular", "React", "Node.js", "Express", "MongoDB", "PostgreSQL", "MySQL", "Redis", "RxJS"]
+    "tech": [
+      "TypeScript",
+      "Angular",
+      "Node.js",
+      "Express",
+      "Python",
+      "FastAPI",
+      "Flask",
+      "LangChain",
+      "LangGraph",
+      "OpenAI API",
+      "Anthropic Claude API",
+      "Google Gemini API",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "AWS S3",
+      "Kubernetes"
+    ]
   },
   {
     "id": "exp-vdopia",
@@ -32,17 +51,14 @@
     "start": "Sep 2021",
     "end": "Mar 2022",
     "current": false,
-    "summary": "Built scalable back-end services and internal tools for a video advertising platform delivering across mobile, desktop, and CTV.",
+    "summary": "Mobile, desktop and CTV video advertising.",
     "responsibilities": [
-      "Developed scalable back-end services and internal tools using Golang, PHP, and Bootstrap.",
-      "Applied performance optimization — code refactoring, caching strategies, and query tuning.",
-      "Maintained clean, well-documented code following industry best practices.",
-      "Supported deployment and post-release maintenance of production systems."
+      "Developed back-end services and internal tools in Golang and PHP, with Bootstrap interfaces.",
+      "Supported production deployments and post-release maintenance while paying down technical debt."
     ],
     "achievements": [
-      "Delivered measurable latency reductions through targeted performance optimization.",
-      "Reduced technical debt across legacy modules with refactoring and documentation."
+      "Reduced latency in legacy modules through refactoring, caching and SQL query tuning."
     ],
-    "tech": ["Golang", "PHP", "Bootstrap", "JavaScript", "MySQL"]
+    "tech": ["Golang", "PHP", "Bootstrap", "SQL"]
   }
 ]

@@ -168,3 +168,12 @@
     border: 1px solid color-mix(in srgb, #f87171 30%, transparent);
   }
 }
+
+/* Honeypot: kept off-screen rather than display:none so naive bots still see and fill it. */
+.contact__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

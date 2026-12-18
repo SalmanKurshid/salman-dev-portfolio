@@ -1,18 +1,23 @@
 import { NavItem, Profile } from '@core/models/portfolio.models';
 
+/**
+ * Single source of truth for identity and headline content. Keep in step with
+ * the résumé PDF at `resumeUrl`; the résumé wins where they disagree.
+ */
 export const PROFILE: Profile = {
   name: 'Salman Barbhuiya',
-  title: 'Full-Stack / MEAN Stack Developer',
+  fullName: 'Salman Kurshid Barbhuiya',
+  title: 'Senior Full Stack Software Engineer',
   tagline:
-    'Building scalable web applications and ad-tech platforms with Angular, React, Node.js, and MongoDB.',
+    'Senior full stack engineer building production platforms with TypeScript, Angular, Node.js and Python, most recently generative AI features for an AI agent platform.',
   summary:
-    'Results-driven Full-Stack / MEAN Stack Developer with 4+ years of experience designing and shipping scalable web applications and advertising-tech platforms. I lead end-to-end feature development, build reusable Angular architectures and Node.js APIs, mentor peers, and fold modern AI-assisted workflows into delivery.',
+    "I'm a senior full stack engineer with 5+ years of experience building production platforms in advertising technology, at Silverpush and before that at Vdopia. I've shipped 5+ production products end to end on platforms with thousands of daily users: campaign management with geo-targeting and budget workflows, reporting dashboards, and ad-platform integrations with Facebook Ads, Taboola and TikTok. Most recently I built generative AI features for Zimmer, Silverpush's AI agent platform for ad optimisation: OpenAI, Anthropic Claude and Google Gemini integrations, prompt design, agent tools, Model Context Protocol (MCP) integrations and streaming chat interfaces. I've led teams of 3–4 engineers and mentored junior developers.",
   location: 'Gurugram, India',
+  workPreference: 'Open to remote roles and relocation',
   email: 'salmankurshid2@gmail.com',
-  phone: '+91 8638184513',
   availability: 'available',
   availabilityLabel: 'Open to new opportunities',
-  resumeUrl: 'assets/resume/Salman-Barbhuiya-Resume.pdf',
+  resumeUrl: 'assets/resume/Salman_Barbhuiya_Senior_Full_Stack_Engineer.pdf',
   avatarUrl: 'assets/images/avatar.jpg',
   socials: [
     { label: 'GitHub', url: 'https://github.com/SalmanKurshid', icon: 'github' },
@@ -24,20 +29,12 @@ export const PROFILE: Profile = {
     { label: 'Email', url: 'mailto:salmankurshid2@gmail.com', icon: 'mail' },
   ],
   stats: [
-    { label: 'Years Experience', value: 4, suffix: '+' },
-    { label: 'Production Projects', value: 15, suffix: '+' },
-    { label: 'App Uptime', value: 99, suffix: '%+' },
-    { label: 'Faster Campaign Setup', value: 40, suffix: '%' },
+    { label: 'Years of experience', value: 5, suffix: '+' },
+    { label: 'Production products shipped', value: 5, suffix: '+' },
+    { label: 'Less manual campaign setup', value: 40, prefix: '~', suffix: '%' },
+    { label: 'Application uptime', value: 99, suffix: '%+' },
   ],
-  techHighlights: [
-    'Angular',
-    'React',
-    'TypeScript',
-    'Node.js',
-    'Express',
-    'MongoDB',
-    'RxJS',
-  ],
+  techHighlights: ['TypeScript', 'Angular', 'Node.js', 'Python', 'LLM APIs', 'PostgreSQL'],
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
