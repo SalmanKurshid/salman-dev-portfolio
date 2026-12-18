@@ -1,7 +1,7 @@
 {
   "name": "salman-dev-portfolio",
-  "version": "1.0.0",
-  "description": "Premium personal portfolio for Salman Barbhuiya — MEAN Stack Developer.",
+  "version": "2.0.0",
+  "description": "Portfolio of Salman Barbhuiya, Senior Full Stack Software Engineer: production platforms with TypeScript, Angular, Node.js and Python, and generative AI features.",
   "author": "Salman Barbhuiya",
   "license": "MIT",
   "scripts": {

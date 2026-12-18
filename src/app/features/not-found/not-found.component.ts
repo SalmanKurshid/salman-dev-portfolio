@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
+import { SeoService } from '@core/services/seo.service';
 
 @Component({
   selector: 'app-not-found',
@@ -45,4 +47,12 @@ import { RouterLink } from '@angular/router';
     `,
   ],
 })
-export class NotFoundComponent {}
+export class NotFoundComponent {
+  constructor() {
+    inject(SeoService).update({
+      title: 'Page not found — Salman Barbhuiya',
+      description: "The page you're looking for doesn't exist or has moved.",
+      index: false,
+    });
+  }
+}

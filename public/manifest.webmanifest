@@ -1,9 +1,9 @@
 {
-  "name": "Salman Barbhuiya — MEAN Stack Developer",
-  "short_name": "Salman.dev",
-  "description": "Portfolio of Salman Barbhuiya, a MEAN Stack Developer.",
-  "theme_color": "#07070c",
-  "background_color": "#07070c",
+  "name": "Salman Barbhuiya — Senior Full Stack Software Engineer",
+  "short_name": "Salman B.",
+  "description": "Portfolio of Salman Barbhuiya, a senior full stack software engineer building production platforms and generative AI features.",
+  "theme_color": "#0a0b0d",
+  "background_color": "#0a0b0d",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",
@@ -20,5 +20,7 @@
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/",
+  "lang": "en"
 }

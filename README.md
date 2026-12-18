@@ -1,6 +1,8 @@
-# Salman Barbhuiya — Developer Portfolio
+# Salman Barbhuiya — Portfolio
 
-A premium, production-ready personal portfolio for a **MEAN Stack Developer**, built with **Angular 19**, standalone components, **Signals**, and SCSS. Designed to impress recruiters, hiring managers, and technical interviewers — dark-mode-first, glassmorphism, smooth scroll-reveal animations, and a strong focus on performance, accessibility, and SEO.
+Personal portfolio of **Salman Barbhuiya, Senior Full Stack Software Engineer**: production platforms with TypeScript, Angular, Node.js and Python, most recently generative AI features for an AI agent platform.
+
+Built with **Angular 19** (standalone components, **Signals**, `OnPush`) and SCSS, **prerendered at build time** so every page ships as full HTML for recruiters, search engines and link previews. Live at <https://salman-barbhuiya-portfolio.vercel.app>.
 
 ![Portfolio preview](public/assets/og-image.svg)
 
@@ -9,14 +11,15 @@ A premium, production-ready personal portfolio for a **MEAN Stack Developer**, b
 ## ✨ Features
 
 - **Modern Angular 19** — 100% standalone components, Signals-based state, lazy-loaded routes, `OnPush` everywhere, strict TypeScript.
-- **Premium UI/UX** — dark/light themes, gradient accents, glassmorphism, floating chips, animated counters, scroll-reveal, and a scroll progress bar.
-- **Full section set** — Hero, About + timeline, Skills (animated progress), Experience, Projects (filter + search + case-study pages), GitHub showcase (live API), Résumé, Testimonials, Contact.
-- **Project storytelling** — each project has a dedicated case-study route with challenges, solutions, an architecture diagram, and tech stack.
-- **GitHub integration** — live stats and featured repos from the GitHub API, with a curated fallback when rate-limited.
-- **Reactive contact form** — Angular reactive forms with full validation; optional Node.js/Express + MongoDB backend included.
-- **Editable via JSON** — experience and projects are loaded from `public/data/*.json` and can be edited without a rebuild.
-- **Performance & SEO** — lazy routes, image lazy-loading, preconnect, structured data (JSON-LD), Open Graph + Twitter cards, sitemap, robots, and a PWA service worker.
-- **Accessibility** — semantic landmarks, skip link, focus-visible styles, ARIA on interactive widgets, and `prefers-reduced-motion` support.
+- **Build-time prerendering** — Angular SSR in static output mode. The home page and every `/projects/<slug>` page are generated as HTML (project routes come from the slugs in `projects.json`), then hydrated in the browser.
+- **Sections** — Hero, About + timeline, Skills (grouped chips), Experience, Projects (filter + search + case-study pages), GitHub (live API), Résumé, Contact.
+- **Project case studies** — each project has its own route with an overview, what I built, an optional architecture diagram and the tech stack.
+- **GitHub integration** — live stats and an explicit repository allowlist. No offline copy: if the API fails, only a profile link is shown.
+- **Contact form** — Angular reactive forms with validation, delivered by Web3Forms (with a honeypot field); an optional Node.js/Express + MongoDB backend is included.
+- **Editable via JSON** — experience and projects live in `public/data/*.json`.
+- **SEO** — per-page titles, descriptions and canonical URLs, Open Graph + Twitter cards, JSON-LD `Person`, sitemap, robots.
+- **PWA** — installable, with a service worker that picks up new deploys on reload.
+- **Accessibility** — semantic landmarks, skip link, focus-visible styles, keyboard-friendly in-page navigation and `prefers-reduced-motion` support.
 
 ---
 
@@ -25,12 +28,13 @@ A premium, production-ready personal portfolio for a **MEAN Stack Developer**, b
 | Layer        | Tech                                                        |
 | ------------ | ----------------------------------------------------------- |
 | Framework    | Angular 19 (standalone, Signals, Router with view transitions) |
+| Rendering    | `@angular/ssr` static prerendering + client hydration       |
 | Language     | TypeScript (strict)                                         |
 | Styling      | SCSS with a token-based theme system                        |
 | Reactivity   | RxJS + Angular Signals                                      |
 | PWA          | `@angular/service-worker`                                   |
 | Backend (opt)| Node.js, Express, Mongoose (MongoDB)                        |
-| Hosting      | Vercel (SPA rewrites + caching headers)                     |
+| Hosting      | Vercel (static files + SPA fallback + caching headers)      |
 
 ---
 
@@ -56,11 +60,14 @@ salman-dev-portfolio/
 │   │   ├── data/               # static, type-checked content (profile, skills, …)
 │   │   ├── features/           # hero, about, skills, experience, projects, github, …
 │   │   ├── app.component.ts
-│   │   ├── app.config.ts
-│   │   └── app.routes.ts
+│   │   ├── app.config.ts          # browser providers (hydration, router, SW)
+│   │   ├── app.config.server.ts   # prerendering providers
+│   │   ├── app.routes.ts
+│   │   └── app.routes.server.ts   # which routes are prerendered
 │   ├── environments/
 │   ├── index.html              # SEO meta, OG tags, JSON-LD, font preconnect
 │   ├── main.ts
+│   ├── main.server.ts          # build-time prerender entry
 │   └── styles.scss             # design tokens + global styles
 ├── server/                     # optional contact-form API (Express + MongoDB)
 ├── api/
@@ -93,40 +100,44 @@ npm start            # dev server at http://localhost:4200
 npm run build:prod   # outputs to dist/salman-dev-portfolio/browser
 ```
 
+The build prerenders `/` and every `/projects/<slug>` into `index.html` files, and writes `index.csr.html`, the client-only shell used for any other URL (such as the 404 page).
+
 ---
 
 ## ✏️ Customizing the content
 
 | Content                    | Where to edit                                   |
 | -------------------------- | ----------------------------------------------- |
-| Name, tagline, socials, stats | `src/app/data/profile.data.ts`               |
-| Skills + proficiency       | `src/app/data/skills.data.ts`                   |
+| Name, title, tagline, About, socials, stats | `src/app/data/profile.data.ts` |
+| Skills (grouped chips)     | `src/app/data/skills.data.ts`                   |
 | Career timeline            | `src/app/data/skills.data.ts` (`TIMELINE`)      |
-| Testimonials               | `src/app/data/testimonials.data.ts`             |
-| GitHub fallback / username | `src/app/data/github.data.ts`, `src/environments/*` |
-| **Experience** (no rebuild)| `public/data/experience.json`                   |
-| **Projects** (no rebuild)  | `public/data/projects.json`                     |
-| Résumé PDF                 | replace `public/assets/resume/Salman-Barbhuiya-Resume.pdf` |
-| OG image                   | replace `public/assets/og-image.svg` (a 1200×630 PNG is recommended for best social previews) |
+| GitHub repository allowlist | `src/app/data/github.data.ts` (`GITHUB_REPO_ALLOWLIST`) |
+| GitHub username            | `src/environments/*`                            |
+| Experience                 | `public/data/experience.json`                   |
+| Projects                   | `public/data/projects.json` (new slugs are prerendered automatically; add them to `sitemap.xml`) |
+| Résumé PDF                 | replace `public/assets/resume/Salman_Barbhuiya_Senior_Full_Stack_Engineer.pdf` |
+| Page metadata              | `src/index.html`, `src/app/core/services/seo.service.ts` |
+| OG image                   | `public/assets/og-image.svg` and the 1200×630 `og-image.png` rendered from it |
+
+> Content is prerendered, so edits to `public/data/*.json` need a rebuild to reach the HTML.
+> The résumé PDF is the source of truth: keep the site in step with it.
 
 > The GitHub username is read from `src/environments/environment.ts`. See
 > [GitHub API rate limits](#-github-api-rate-limits) for how live data is kept working.
 
 ---
 
-## 🖼️ Replacing placeholder images
+## 🖼️ Images
 
-All images are lightweight SVG placeholders so the project builds and runs out of the box. Replace these with real assets:
-
-- `public/assets/images/avatar.svg` → your photo (e.g. `avatar.webp`, then update `avatarUrl` in `profile.data.ts`).
-- `public/assets/projects/*.svg` → real project screenshots (update `image` in `projects.json`).
-- `public/assets/og-image.svg` → a 1200×630 social share image.
+- `public/assets/images/avatar.jpg` — profile photo (`avatarUrl` in `profile.data.ts`).
+- `public/assets/projects/*.svg` — abstract project covers. The products are proprietary, so the site shows no screenshots of them.
+- `public/assets/og-image.svg` / `og-image.png` — the 1200×630 social share card.
 
 ---
 
 ## 📨 Optional: contact-form backend
 
-The frontend works fully without a backend — submissions are simulated client-side. To persist messages in MongoDB:
+Submissions are delivered by [Web3Forms](https://web3forms.com) when `web3formsKey` is set in the environment files; a hidden `botcheck` honeypot drops bot submissions. To store messages in MongoDB instead:
 
 ```bash
 cd server
@@ -159,7 +170,7 @@ Without `MONGODB_URI`, the server validates and logs submissions but does not pe
 
 Unauthenticated GitHub API requests are capped at **60/hour per IP**, and the
 GitHub section spends two of those per page load. Once the budget is gone GitHub
-returns `403` and the section drops to the curated fallback in `github.data.ts`.
+returns `403`.
 
 Three layers keep live data showing:
 
@@ -169,7 +180,9 @@ Three layers keep live data showing:
 | Edge cache | `s-maxage=3600` on the proxy response | GitHub is hit ~once an hour for the **whole site**, not per visitor |
 | localStorage cache | `GithubService` | A visitor's reloads reuse the result for an hour |
 
-If every layer fails, `GITHUB_FALLBACK` renders, so the section is never empty.
+If every layer fails, the section shows only a link to the GitHub profile; there is
+deliberately no offline copy of GitHub data. Only repositories listed in
+`GITHUB_REPO_ALLOWLIST` are ever shown. Nothing is fetched while prerendering.
 
 ### Setting the token
 
@@ -209,8 +222,10 @@ exercise the proxy locally.
    - **Output Directory:** `dist/salman-dev-portfolio/browser`
 4. Add the `GITHUB_TOKEN` environment variable (see
    [GitHub API rate limits](#-github-api-rate-limits)).
-5. Deploy. SPA routes are rewritten to `index.html`, `/api/*` is excluded from that
-   rewrite so the proxy resolves, and static assets get long-lived cache headers.
+5. Deploy. Prerendered pages are served as files; any other URL falls back to
+   `index.csr.html` (`/api/*` is excluded so the proxy resolves). Hashed bundles are
+   cached for a year, other assets (including the résumé) revalidate hourly, and the
+   service-worker files are never cached.
 
 Or via CLI:
 
@@ -227,10 +242,10 @@ vercel --prod     # production
 ## ♿ Accessibility & ⚡ performance
 
 - Semantic landmarks (`header`, `main`, `nav`, `footer`), a skip link, and visible focus states.
-- ARIA roles on the theme switch, progress bars, search, and filters.
-- Respects `prefers-reduced-motion` (animations + smooth scroll are disabled).
-- Lazy-loaded routes, lazy images, font `display=swap`, and preconnect hints.
-- Targets a **Lighthouse score of 90+** across Performance, Accessibility, Best Practices, and SEO.
+- In-page links move keyboard focus to the target section; ARIA on the theme switch, search and filters.
+- Respects `prefers-reduced-motion`: no reveal, count-up or smooth-scroll animation.
+- Prerendered HTML, lazy-loaded routes and images, font `display=swap`, and preconnect hints.
+- Targets Lighthouse (mobile) Performance 90+ and Accessibility, Best Practices and SEO 95+.
 
 ---
 

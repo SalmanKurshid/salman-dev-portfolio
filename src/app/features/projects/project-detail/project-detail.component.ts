@@ -60,8 +60,8 @@ export class ProjectDetailComponent {
         this.seo.update({
           title: `${p.title} — Salman Barbhuiya`,
           description: p.description,
-          url: `https://salman-barbhuiya-portfolio.vercel.app/projects/${p.slug}`,
-          image: p.image,
+          path: `/projects/${p.slug}`,
+          type: 'article',
         });
       }
     });

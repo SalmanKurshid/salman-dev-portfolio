@@ -5,7 +5,7 @@ export const routes: Routes = [
     path: '',
     loadComponent: () =>
       import('./features/home/home.component').then((m) => m.HomeComponent),
-    title: 'Salman Barbhuiya — MEAN Stack Developer',
+    title: 'Salman Barbhuiya — Senior Full Stack Software Engineer',
   },
   {
     path: 'projects/:slug',
@@ -13,7 +13,7 @@ export const routes: Routes = [
       import('./features/projects/project-detail/project-detail.component').then(
         (m) => m.ProjectDetailComponent,
       ),
-    title: 'Project — Salman Barbhuiya',
+    title: 'Project case study — Salman Barbhuiya',
   },
   {
     path: '**',

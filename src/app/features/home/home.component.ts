@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 
-import { SeoService } from '@core/services/seo.service';
+import { SITE_DESCRIPTION, SITE_TITLE, SeoService } from '@core/services/seo.service';
 import { HeroComponent } from '@features/hero/hero.component';
 import { AboutComponent } from '@features/about/about.component';
 import { SkillsComponent } from '@features/skills/skills.component';
@@ -40,10 +40,10 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: 'Salman Barbhuiya — MEAN Stack Developer',
-      description:
-        'MEAN Stack Developer with 4+ years building scalable web applications using Angular, Node.js, Express, and MongoDB.',
-      url: 'https://salman-barbhuiya-portfolio.vercel.app/',
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      path: '/',
+      type: 'profile',
     });
   }
 }

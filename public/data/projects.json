@@ -3,7 +3,7 @@
     "slug": "zimmer-ai-agent-platform",
     "title": "Zimmer – AI Agent Platform for Ad Optimisation",
     "tagline": "Generative AI features for Silverpush's AI agent platform.",
-    "description": "Silverpush's AI agent platform for ad optimisation. I built product features across the Studio AI, Agents, Kits and Optimizations modules and the admin dashboards as part of a 10–12 engineer team, including the platform's LLM integrations, agent tools and streaming chat interfaces.",
+    "description": "Silverpush's AI agent platform for ad optimisation. In a 10–12 engineer team I built product features, LLM integrations, agent tools and streaming chat.",
     "category": "ai",
     "featured": true,
     "company": "Silverpush",
@@ -30,7 +30,7 @@
     "slug": "campaign-management-dashboard",
     "title": "ACM – Campaign Management Platform",
     "tagline": "Campaign lifecycle management for advertisers.",
-    "description": "A modular Angular front end for creating, updating and monitoring advertising campaigns, with a configurable geo-targeting module, budget workflows and KPI dashboards.",
+    "description": "A modular Angular front end for creating, updating and monitoring campaigns, with configurable geo-targeting, budget workflows and KPI dashboards.",
     "category": "frontend",
     "featured": true,
     "year": "2024",
@@ -46,14 +46,24 @@
       "Campaign KPIs and performance metrics from backend APIs in responsive dashboards."
     ],
     "architecture": "Angular SPA with lazy-loaded feature modules and RxJS data flows, backed by Node.js REST APIs that supply campaign data and KPIs.",
-    "architectureDiagram": ["Angular SPA (lazy modules + RxJS)", "Node.js REST APIs", "Campaign data"],
-    "tech": ["Angular", "TypeScript", "RxJS", "Node.js", "REST APIs"]
+    "architectureDiagram": [
+      "Angular SPA (lazy modules + RxJS)",
+      "Node.js REST APIs",
+      "Campaign data"
+    ],
+    "tech": [
+      "Angular",
+      "TypeScript",
+      "RxJS",
+      "Node.js",
+      "REST APIs"
+    ]
   },
   {
     "slug": "cosmic-fb-taboola-manager",
     "title": "Cosmic – Facebook & Taboola Campaign Manager",
     "tagline": "Facebook and Taboola campaign operations through direct API integration.",
-    "description": "A campaign manager that automates Facebook and Taboola campaign operations through direct API integration, with Redis caching for frequently accessed analytics data.",
+    "description": "Automates Facebook and Taboola campaign operations through direct API integration, with Redis caching for frequently accessed analytics data.",
     "category": "fullstack",
     "featured": true,
     "year": "2023",
@@ -67,14 +77,23 @@
       "Redis caching of frequently accessed analytics data reduced dashboard query latency."
     ],
     "architecture": "Angular dashboard over a Node.js service that integrates the Facebook and Taboola APIs. MongoDB stores campaign data; Redis caches frequently accessed analytics.",
-    "architectureDiagram": ["Angular dashboard", "Node.js + Redis cache", "MongoDB + Facebook/Taboola APIs"],
-    "tech": ["Angular", "Node.js", "MongoDB", "Redis"]
+    "architectureDiagram": [
+      "Angular dashboard",
+      "Node.js + Redis cache",
+      "MongoDB + Facebook/Taboola APIs"
+    ],
+    "tech": [
+      "Angular",
+      "Node.js",
+      "MongoDB",
+      "Redis"
+    ]
   },
   {
     "slug": "chocolate-video-ads-dashboard",
     "title": "Chocolate – Video Advertising Dashboard",
     "tagline": "Centralised management of video ad inventory.",
-    "description": "A centralised dashboard to manage and optimise video ad inventory. I led its full-stack development and integrated multiple ad-network APIs for real-time campaign management, bid adjustments and tracking.",
+    "description": "A centralised dashboard to manage and optimise video ad inventory. I led its full-stack development and integrated multiple ad-network APIs.",
     "category": "fullstack",
     "featured": true,
     "year": "2024",
@@ -89,8 +108,17 @@
       "Ran performance testing and debugging for high-traffic reliability."
     ],
     "architecture": "Angular SPA over Node.js services that integrate several ad-network APIs. MongoDB stores inventory and performance data; Amazon S3 holds assets.",
-    "architectureDiagram": ["Angular SPA", "Node.js + ad-network APIs", "MongoDB + Amazon S3"],
-    "tech": ["Angular", "Node.js", "MongoDB", "Amazon S3"]
+    "architectureDiagram": [
+      "Angular SPA",
+      "Node.js + ad-network APIs",
+      "MongoDB + Amazon S3"
+    ],
+    "tech": [
+      "Angular",
+      "Node.js",
+      "MongoDB",
+      "Amazon S3"
+    ]
   },
   {
     "slug": "crafters-mirrors-reporting",
@@ -110,8 +138,16 @@
       "Google Sheets API two-way sync and automated Node.js processing pipelines improved accuracy and saved several hours a week."
     ],
     "architecture": "Angular dashboard backed by Node.js services that read and write through the Google Sheets API and run automated data-processing pipelines.",
-    "architectureDiagram": ["Angular dashboard", "Node.js pipelines", "Google Sheets API"],
-    "tech": ["Angular", "Node.js", "Google Sheets API"]
+    "architectureDiagram": [
+      "Angular dashboard",
+      "Node.js pipelines",
+      "Google Sheets API"
+    ],
+    "tech": [
+      "Angular",
+      "Node.js",
+      "Google Sheets API"
+    ]
   },
   {
     "slug": "crafters-interactive-ads",
@@ -131,7 +167,17 @@
       "Node.js/Express REST APIs, MongoDB campaign storage and Amazon S3 asset management."
     ],
     "architecture": "Angular front end over Node.js/Express REST APIs. MongoDB holds campaign data; Amazon S3 stores creative assets.",
-    "architectureDiagram": ["Angular dashboard", "Node.js/Express REST APIs", "MongoDB + Amazon S3"],
-    "tech": ["Angular", "Node.js", "Express", "MongoDB", "Amazon S3"]
+    "architectureDiagram": [
+      "Angular dashboard",
+      "Node.js/Express REST APIs",
+      "MongoDB + Amazon S3"
+    ],
+    "tech": [
+      "Angular",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Amazon S3"
+    ]
   }
 ]
